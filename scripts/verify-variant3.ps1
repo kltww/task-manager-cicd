@@ -1,9 +1,28 @@
-param(
-    [string]$Maven = 'mvn'
+﻿param(
+    [string]$Maven
 )
 
 $ErrorActionPreference = 'Stop'
 $projectRoot = Split-Path -Parent $PSScriptRoot
+
+if (-not $Maven) {
+    $candidates = @(
+        (Join-Path $projectRoot '.tools\apache-maven-3.10.0\bin\mvn.cmd'),
+        (Join-Path (Split-Path -Parent $projectRoot) '.tools\apache-maven-3.10.0\bin\mvn.cmd'),
+        'E:\Maven_3.10.0\apache-maven-3.10.0\bin\mvn.cmd'
+    )
+    $Maven = $candidates | Where-Object { Test-Path $_ } | Select-Object -First 1
+    if (-not $Maven) {
+        $command = Get-Command mvn -ErrorAction SilentlyContinue
+        if ($command) {
+            $Maven = $command.Source
+        }
+        else {
+            throw 'Maven не найден. Укажите путь: .\scripts\verify-variant3.ps1 -Maven C:\path\to\mvn.cmd'
+        }
+    }
+}
+
 Push-Location $projectRoot
 try {
     Write-Host '=== Unit tests (Surefire only) ==='

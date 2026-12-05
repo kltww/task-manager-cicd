@@ -13,6 +13,7 @@
 | `07-surefire-report.log` | Формирование HTML-отчёта Surefire |
 | `08-failsafe-report.log` | Формирование HTML-отчёта Failsafe |
 | `09-jacoco-report.log` | Формирование HTML-отчёта JaCoCo |
+| `10-script-verify.log` | Проверка вспомогательного скрипта `scripts/verify-variant3.ps1` |
 
 Журналы получены при локальном выполнении тех же Maven-команд, которые
 используют `Jenkinsfile` и `.github/workflows/ci.yml`.

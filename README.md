@@ -102,6 +102,19 @@ mvn -B -ntp verify -DskipUTs=true -DskipITs=false
 .\scripts\verify-variant3.ps1
 ```
 
+Если PowerShell блокирует выполнение локальных скриптов:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\verify-variant3.ps1
+```
+
+Скрипт автоматически ищет Maven 3.10.0 в `.tools` рядом с проектом или в
+`PATH`. При необходимости путь можно передать явно:
+
+```powershell
+.\scripts\verify-variant3.ps1 -Maven C:\path\to\mvn.cmd
+```
+
 ## Индивидуальное задание, вариант 3
 
 ### Лабораторная работа № 1 (Jenkins)
