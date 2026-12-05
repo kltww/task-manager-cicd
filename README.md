@@ -171,16 +171,25 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\verify-variant3.ps
 ### Фактический локальный запуск
 
 В ходе работы `Jenkinsfile` был выполнен в локальном Jenkins 2.580.1 на
-отдельном JNLP-агенте `windows-java21-agent`:
+отдельном JNLP-агенте `windows-java21-agent`. Исходный код берётся из
+центрального bare-репозитория
+`C:/Users/Ekaterina/Desktop/6/repos/task-manager-cicd.git`.
 
-* сборка `#4` — `SUCCESS`;
-* 25 тестов — 25 passed, 0 failed;
-* 108 файлов отчётов Surefire/Failsafe/JaCoCo и JAR заархивированы.
+* сборка `#9` — `SUCCESS`, 25 тестов, JAR и отчёты заархивированы;
+* сборка `#10` — автоматически запущена по `pollSCM`, `SUCCESS`;
+* сборка `#7` — контролируемая ошибка в временной ветке, `FAILURE`
+  (1 падение из 14 модульных тестов);
+* финальные сборки `#8`–`#10` — `SUCCESS`.
 
-Скриншоты и журнал: `docs/evidence/17-jenkins-build-4-agent.png`,
-`docs/evidence/18-jenkins-agent-online.png`,
-`docs/evidence/19-jenkins-build-4-tests.png`,
-`docs/evidence/20-jenkins-build-4-console.log`.
+Скриншоты и журналы: `docs/evidence/24-jenkins-job-history.png`,
+`docs/evidence/25-jenkins-stage-view.png`,
+`docs/evidence/33-jenkins-build9-bare-repo.png`,
+`docs/evidence/34-jenkins-build9-tests-25.png`,
+`docs/evidence/35-jenkins-build9-artifacts.png`,
+`docs/evidence/36-jenkins-build9-jacoco.png`.
+
+Актуальный отчёт по лабораторной работе № 4 находится в файле
+`лаб4.docx` в корне рабочей папки.
 
 ## Запуск в GitHub Actions
 

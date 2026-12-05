@@ -27,6 +27,19 @@
 | `21-jenkins-build-4-stages.json` | Данные Jenkins API о стадиях сборки `#4` |
 | `22-jenkins-build-4-test-summary.json` | Сводка результатов тестирования Jenkins `#4` |
 | `23-jenkins-agent.json` | Данные Jenkins API об агенте `windows-java21-agent` |
+| `24-jenkins-job-history.png` | Jenkins: история сборок №1–№10, сборка №7 с ошибкой |
+| `25-jenkins-stage-view.png` | Jenkins: карта стадий, ошибка №7 и успешные №5, №6, №8–№10 |
+| `26-jenkins-build7-tests-failed.png` | Jenkins: 1 падение и 13 успешных тестов в сборке №7 |
+| `27-jenkins-build7-console-error.png` | Jenkins: сообщение `expected: <LOW> but was: <NORMAL>` |
+| `28-jenkins-build8-tests-25.png` | Jenkins: 25 успешных тестов после восстановления main |
+| `29-jenkins-build8-artifacts.png` | Jenkins: артефакты сборки №8 |
+| `30-jenkins-build8-jacoco.png` | Jenkins: отчёт JaCoCo сборки №8 |
+| `31-jenkins-build6-console-stages.png` | Jenkins: журнал сборки №6, Surefire `Tests are skipped` |
+| `32-jenkins-build6-scm-trigger.png` | Jenkins: сборка №6 запущена изменением в SCM |
+| `33-jenkins-build9-bare-repo.png` | Jenkins: сборка №9 из bare-репозитория |
+| `34-jenkins-build9-tests-25.png` | Jenkins: 25 успешных тестов сборки №9 |
+| `35-jenkins-build9-artifacts.png` | Jenkins: артефакты сборки №9 |
+| `36-jenkins-build9-jacoco.png` | Jenkins: отчёт JaCoCo сборки №9 |
 
 Журналы получены при локальном выполнении тех же Maven-команд, которые
 используют `Jenkinsfile` и `.github/workflows/ci.yml`.
