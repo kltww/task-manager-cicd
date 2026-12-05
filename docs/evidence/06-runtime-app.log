@@ -1,0 +1,22 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::               (v3.5.16)
+
+2026-12-05T22:59:35.892+03:00  INFO 27828 --- [task-manager-cicd] [           main] b.e.e.t.TaskManagerApplication           : Starting TaskManagerApplication v1.0.0 using Java 25.0.5 with PID 27828 (C:\Users\Ekaterina\Desktop\6\task-manager-cicd\target\task-manager-cicd-1.0.0.jar started by Ekaterina in C:\Users\Ekaterina\Desktop\6\task-manager-cicd)
+2026-12-05T22:59:35.896+03:00  INFO 27828 --- [task-manager-cicd] [           main] b.e.e.t.TaskManagerApplication           : No active profile set, falling back to 1 default profile: "default"
+2026-12-05T22:59:37.008+03:00  INFO 27828 --- [task-manager-cicd] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 8080 (http)
+2026-12-05T22:59:37.025+03:00  INFO 27828 --- [task-manager-cicd] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-05T22:59:37.025+03:00  INFO 27828 --- [task-manager-cicd] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.55]
+2026-12-05T22:59:37.060+03:00  INFO 27828 --- [task-manager-cicd] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-05T22:59:37.061+03:00  INFO 27828 --- [task-manager-cicd] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 1106 ms
+2026-12-05T22:59:37.512+03:00  INFO 27828 --- [task-manager-cicd] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 8080 (http) with context path '/'
+2026-12-05T22:59:37.531+03:00  INFO 27828 --- [task-manager-cicd] [           main] b.e.e.t.TaskManagerApplication           : Started TaskManagerApplication in 2.189 seconds (process running for 2.639)
+2026-12-05T22:59:39.996+03:00  INFO 27828 --- [task-manager-cicd] [nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-05T22:59:40.000+03:00  INFO 27828 --- [task-manager-cicd] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-05T22:59:40.003+03:00  INFO 27828 --- [task-manager-cicd] [nio-8080-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms

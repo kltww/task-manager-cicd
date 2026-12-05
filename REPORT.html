@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Отчёт по лабораторным работам № 1 и № 2 — вариант 3</title>
+<style>
+  @page { size: A4; margin: 2cm; }
+  body { font-family: "Times New Roman", serif; font-size: 12pt; line-height: 1.45; color: #111; }
+  h1 { font-size: 20pt; text-align: center; margin-bottom: 0.3em; }
+  h2 { font-size: 15pt; margin-top: 1.2em; border-bottom: 1px solid #999; padding-bottom: 0.2em; }
+  h3 { font-size: 13pt; margin-top: 1em; }
+  p { text-align: justify; }
+  table { border-collapse: collapse; width: 100%; margin: 0.8em 0; font-size: 10.5pt; }
+  th, td { border: 1px solid #777; padding: 4px 6px; vertical-align: top; }
+  th { background: #e8e8e8; }
+  pre { background: #f5f5f5; border: 1px solid #ccc; padding: 8px; font-family: Consolas, monospace; font-size: 9.5pt; white-space: pre-wrap; }
+  code { font-family: Consolas, monospace; font-size: 10pt; }
+  blockquote { border-left: 3px solid #999; margin-left: 0; padding-left: 12px; color: #333; }
+  hr { border: 0; border-top: 1px solid #999; margin: 1.2em 0; }
+</style>
+</head>
+<body>
+<h1>РћС‚С‡С‘С‚ РїРѕ Р»Р°Р±РѕСЂР°С‚РѕСЂРЅС‹Рј СЂР°Р±РѕС‚Р°Рј в„– 1 Рё в„– 2</h1>
+<h2>Р Р°Р·СЂР°Р±РѕС‚РєР° Рё РЅР°СЃС‚СЂРѕР№РєР° CI-РєРѕРЅРІРµР№РµСЂР° Java-РїСЂРёР»РѕР¶РµРЅРёСЏ</h2>
+<p><strong>РџСЂРѕРµРєС‚:</strong> <code>task-manager-cicd</code><br><strong>РРЅРґРёРІРёРґСѓР°Р»СЊРЅС‹Р№ РІР°СЂРёР°РЅС‚:</strong> в„– 3<br><strong>РўРµРјР° Р›Р  в„– 1:</strong> CI-РєРѕРЅРІРµР№РµСЂ Java-РїСЂРёР»РѕР¶РµРЅРёСЏ СЃ РёСЃРїРѕР»СЊР·РѕРІР°РЅРёРµРј Jenkins<br><strong>РўРµРјР° Р›Р  в„– 2:</strong> CI-РєРѕРЅРІРµР№РµСЂ Java-РїСЂРёР»РѕР¶РµРЅРёСЏ СЃ РёСЃРїРѕР»СЊР·РѕРІР°РЅРёРµРј GitHub Actions<br><strong>Р”Р°С‚Р° РІС‹РїРѕР»РЅРµРЅРёСЏ:</strong> 05.12.2026</p>
+<hr>
+<h2>1. РСЃС…РѕРґРЅС‹Рµ РґР°РЅРЅС‹Рµ Рё РїРѕСЃС‚Р°РЅРѕРІРєР° Р·Р°РґР°С‡Рё</h2>
+<p>Р’ СЂР°Р±РѕС‚Рµ РёСЃРїРѕР»СЊР·СѓРµС‚СЃСЏ СѓС‡РµР±РЅС‹Р№ Spring Boot-РїСЂРѕРµРєС‚ <code>task-manager-cicd</code> СЃ REST API
+СѓРїСЂР°РІР»РµРЅРёСЏ Р·Р°РґР°С‡Р°РјРё. РџСЂРѕРµРєС‚ СЃРѕРґРµСЂР¶РёС‚ 14 РјРѕРґСѓР»СЊРЅС‹С… С‚РµСЃС‚РѕРІ (<code>TaskServiceTest</code>)
+Рё 11 РёРЅС‚РµРіСЂР°С†РёРѕРЅРЅС‹С… С‚РµСЃС‚РѕРІ (<code>TaskControllerIT</code>), РІСЃРµРіРѕ 25 С‚РµСЃС‚РѕРІ.</p>
+<p>РРЅРґРёРІРёРґСѓР°Р»СЊРЅРѕРµ Р·Р°РґР°РЅРёРµ РІР°СЂРёР°РЅС‚Р° в„– 3:</p>
+<table>
+<thead>
+<tr>
+<th>Р›Р°Р±РѕСЂР°С‚РѕСЂРЅР°СЏ СЂР°Р±РѕС‚Р°</th>
+<th>РўСЂРµР±РѕРІР°РЅРёРµ РІР°СЂРёР°РЅС‚Р° в„– 3</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Р›Р  в„– 1 (Jenkins)</td>
+<td>РћСЂРіР°РЅРёР·РѕРІР°С‚СЊ РѕС‚РґРµР»СЊРЅС‹Рµ СЌС‚Р°РїС‹ РґР»СЏ РјРѕРґСѓР»СЊРЅС‹С… Рё РёРЅС‚РµРіСЂР°С†РёРѕРЅРЅС‹С… С‚РµСЃС‚РѕРІ, РЅРµ РґРѕРїСѓСЃРєР°СЏ РїРѕРІС‚РѕСЂРЅРѕРіРѕ РІС‹РїРѕР»РЅРµРЅРёСЏ РѕРґРЅРёС… Рё С‚РµС… Р¶Рµ С‚РµСЃС‚РѕРІ</td>
+</tr>
+<tr>
+<td>Р›Р  в„– 2 (GitHub Actions)</td>
+<td>Р”РѕР±Р°РІРёС‚СЊ РѕС‚РґРµР»СЊРЅСѓСЋ РїСѓР±Р»РёРєР°С†РёСЋ РѕС‚С‡С‘С‚РѕРІ Failsafe</td>
+</tr>
+</tbody></table>
+<p>Р”РѕРїРѕР»РЅРёС‚РµР»СЊРЅРѕ РІ СЂР°РјРєР°С… РїРѕРІС‹С€РµРЅРёСЏ РєР°С‡РµСЃС‚РІР° РєРѕРЅРІРµР№РµСЂР° СЂРµР°Р»РёР·РѕРІР°РЅС‹:</p>
+<ul>
+<li>С„РѕСЂРјРёСЂРѕРІР°РЅРёРµ РѕС‚РґРµР»СЊРЅС‹С… HTML-РѕС‚С‡С‘С‚РѕРІ Surefire Рё Failsafe;</li>
+<li>РїСѓР±Р»РёРєР°С†РёСЏ JAR С‚РѕР»СЊРєРѕ РїСЂРё СѓСЃРїРµС€РЅРѕР№ СЃР±РѕСЂРєРµ;</li>
+<li>РѕС‚РґРµР»СЊРЅС‹Р№ Р°СЂС‚РµС„Р°РєС‚ СЃ РѕС‚С‡С‘С‚Р°РјРё Failsafe, СЃРѕС…СЂР°РЅСЏРµРјС‹Р№ РґР°Р¶Рµ РїСЂРё РїР°РґРµРЅРёРё
+РёРЅС‚РµРіСЂР°С†РёРѕРЅРЅС‹С… С‚РµСЃС‚РѕРІ;</li>
+<li>РЅРµРѕР±СЏР·Р°С‚РµР»СЊРЅРѕРµ Docker-Р·Р°РґР°РЅРёРµ СЃ РїСЂРѕРІРµСЂРєРѕР№ РіРѕС‚РѕРІРЅРѕСЃС‚Рё REST API;</li>
+<li>РєРѕРЅС‚СЂРѕР»СЊ РѕС‚СЃСѓС‚СЃС‚РІРёСЏ РѕС‚С‡С‘С‚РѕРІ: С€Р°РіРё РЅРµ В«РјРѕР»С‡Р°С‚В», Р° РІС‹РІРѕРґСЏС‚ РґРёР°РіРЅРѕСЃС‚РёС‡РµСЃРєРѕРµ
+СЃРѕРѕР±С‰РµРЅРёРµ, РµСЃР»Рё РѕР¶РёРґР°РµРјС‹Р№ РєР°С‚Р°Р»РѕРі РЅРµ СЃС„РѕСЂРјРёСЂРѕРІР°РЅ.</li>
+</ul>
+<hr>
+<h2>2. РСЃРїРѕР»СЊР·СѓРµРјРѕРµ РѕРєСЂСѓР¶РµРЅРёРµ</h2>
+<table>
+<thead>
+<tr>
+<th>РљРѕРјРїРѕРЅРµРЅС‚</th>
+<th>Р—РЅР°С‡РµРЅРёРµ</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>РћРЎ Р»РѕРєР°Р»СЊРЅРѕР№ РїСЂРѕРІРµСЂРєРё</td>
+<td>Windows 11</td>
+</tr>
+<tr>
+<td>РћРЎ С†РµР»РµРІРѕРіРѕ Jenkins Agent</td>
+<td>Windows 10</td>
+</tr>
+<tr>
+<td>JDK Р»РѕРєР°Р»СЊРЅРѕР№ РїСЂРѕРІРµСЂРєРё</td>
+<td>Eclipse Temurin 25.0.5</td>
+</tr>
+<tr>
+<td>Р¦РµР»РµРІР°СЏ РІРµСЂСЃРёСЏ Java РїСЂРѕРµРєС‚Р°</td>
+<td>21 (<code>maven.compiler.release=21</code>)</td>
+</tr>
+<tr>
+<td>JDK РІ GitHub Actions</td>
+<td>Temurin 21</td>
+</tr>
+<tr>
+<td>Maven</td>
+<td>Apache Maven 3.10.0</td>
+</tr>
+<tr>
+<td>Spring Boot</td>
+<td>3.5.16</td>
+</tr>
+<tr>
+<td>JUnit</td>
+<td>JUnit 5</td>
+</tr>
+<tr>
+<td>Surefire</td>
+<td>3.6.1</td>
+</tr>
+<tr>
+<td>Failsafe</td>
+<td>3.6.1</td>
+</tr>
+<tr>
+<td>JaCoCo</td>
+<td>0.8.15</td>
+</tr>
+<tr>
+<td>Jenkins (С†РµР»РµРІРѕР№ СЃС‚РµРЅРґ)</td>
+<td>2.580.1, Р°РіРµРЅС‚ <code>windows-java21-agent</code></td>
+</tr>
+<tr>
+<td>GitHub Actions runner</td>
+<td><code>windows-latest</code></td>
+</tr>
+<tr>
+<td>РЎРёСЃС‚РµРјР° РєРѕРЅС‚СЂРѕР»СЏ РІРµСЂСЃРёР№</td>
+<td>Git</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p>РџСЂРёРјРµС‡Р°РЅРёРµ. Р’ СЂР°Р±РѕС‡РµР№ РїР°РїРєРµ РЅРµС‚ Р·Р°РїСѓС‰РµРЅРЅРѕРіРѕ Jenkins Controller Рё РЅРµС‚
+РїРѕРґРєР»СЋС‡С‘РЅРЅРѕРіРѕ GitHub-СЂРµРїРѕР·РёС‚РѕСЂРёСЏ, РїРѕСЌС‚РѕРјСѓ РєРѕРЅС„РёРіСѓСЂР°С†РёРё Jenkinsfile Рё
+workflow РїСЂРѕРІРµСЂРµРЅС‹ СЃС‚Р°С‚РёС‡РµСЃРєРё, Р° РІСЃРµ Maven-РєРѕРјР°РЅРґС‹, РєРѕС‚РѕСЂС‹Рµ РѕРЅРё РІС‹РїРѕР»РЅСЏСЋС‚,
+Р·Р°РїСѓС‰РµРЅС‹ Р»РѕРєР°Р»СЊРЅРѕ. Р­С‚Рѕ РїРѕР·РІРѕР»СЏРµС‚ РїРѕРґС‚РІРµСЂРґРёС‚СЊ СЂР°Р±РѕС‚РѕСЃРїРѕСЃРѕР±РЅРѕСЃС‚СЊ СЃР±РѕСЂРєРё,
+СЂР°Р·РґРµР»РµРЅРёСЏ С‚РµСЃС‚РѕРІ, РѕС‚С‡С‘С‚РѕРІ Рё Р°СЂС‚РµС„Р°РєС‚РѕРІ РґРѕ Р·Р°РїСѓСЃРєР° РЅР° СѓС‡РµР±РЅРѕРј СЃС‚РµРЅРґРµ.</p>
+</blockquote>
+<hr>
+<h2>3. РЎС‚СЂСѓРєС‚СѓСЂР° РїСЂРѕРµРєС‚Р°</h2>
+<pre><code class="language-text">task-manager-cicd/
+в”њв”Ђв”Ђ .github/
+в”‚   в””в”Ђв”Ђ workflows/
+в”‚       в””в”Ђв”Ђ ci.yml
+в”њв”Ђв”Ђ scripts/
+в”‚   в””в”Ђв”Ђ verify-variant3.ps1
+в”њв”Ђв”Ђ src/
+в”‚   в”њв”Ђв”Ђ main/
+в”‚   в”‚   в”њв”Ђв”Ђ java/by/edu/example/taskmanager/
+в”‚   в”‚   в”‚   в”њв”Ђв”Ђ TaskManagerApplication.java
+в”‚   в”‚   в”‚   в”њв”Ђв”Ђ dto/
+в”‚   в”‚   в”‚   в”њв”Ђв”Ђ exception/
+в”‚   в”‚   в”‚   в”њв”Ђв”Ђ model/
+в”‚   в”‚   в”‚   в”њв”Ђв”Ђ service/
+в”‚   в”‚   в”‚   в””в”Ђв”Ђ web/
+в”‚   в”‚   в””в”Ђв”Ђ resources/application.yml
+в”‚   в””в”Ђв”Ђ test/
+в”‚       в””в”Ђв”Ђ java/by/edu/example/taskmanager/
+в”‚           в”њв”Ђв”Ђ service/TaskServiceTest.java
+в”‚           в””в”Ђв”Ђ web/TaskControllerIT.java
+в”њв”Ђв”Ђ Dockerfile
+в”њв”Ђв”Ђ Jenkinsfile
+в”њв”Ђв”Ђ pom.xml
+в”њв”Ђв”Ђ README.md
+в””в”Ђв”Ђ REPORT.md
+</code></pre>
+<hr>
+<h2>4. Р’С‹РїРѕР»РЅРµРЅРёРµ РІР°СЂРёР°РЅС‚Р° в„– 3 РІ Р»Р°Р±РѕСЂР°С‚РѕСЂРЅРѕР№ СЂР°Р±РѕС‚Рµ в„– 1 (Jenkins)</h2>
+<h3>4.1. РРґРµСЏ СЂРµС€РµРЅРёСЏ</h3>
+<p>Р’ Р±Р°Р·РѕРІРѕРј РІР°СЂРёР°РЅС‚Рµ РёСЃРїРѕР»СЊР·РѕРІР°Р»Р°СЃСЊ РѕРґРЅР° РєРѕРјР°РЅРґР°:</p>
+<pre><code class="language-text">mvn -B -ntp clean verify
+</code></pre>
+<p>РћРЅР° РїРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕ Р·Р°РїСѓСЃРєР°РµС‚ Рё РјРѕРґСѓР»СЊРЅС‹Рµ, Рё РёРЅС‚РµРіСЂР°С†РёРѕРЅРЅС‹Рµ С‚РµСЃС‚С‹. Р•СЃР»Рё
+СЂР°Р·РґРµР»РёС‚СЊ РїСЂРѕРІРµСЂРєСѓ РЅР° РґРІР° СЌС‚Р°РїР° РЅРµРїСЂР°РІРёР»СЊРЅРѕ, РЅР°РїСЂРёРјРµСЂ РІС‹РїРѕР»РЅРёС‚СЊ:</p>
+<pre><code class="language-text">mvn clean test
+mvn clean verify
+</code></pre>
+<p>С‚Рѕ РјРѕРґСѓР»СЊРЅС‹Рµ С‚РµСЃС‚С‹ Р±СѓРґСѓС‚ РІС‹РїРѕР»РЅРµРЅС‹ РґРІР°Р¶РґС‹: РїРµСЂРІС‹Р№ СЂР°Р· РєРѕРјР°РЅРґРѕР№ <code>test</code>,
+РІС‚РѕСЂРѕР№ вЂ” РІРЅСѓС‚СЂРё <code>verify</code>. Р­С‚Рѕ РЅР°СЂСѓС€Р°РµС‚ С‚СЂРµР±РѕРІР°РЅРёРµ РІР°СЂРёР°РЅС‚Р°.</p>
+<p>Р’ РїСЂРѕРµРєС‚Рµ СЂР°Р·РґРµР»РµРЅРёРµ РІС‹РїРѕР»РЅРµРЅРѕ С‡РµСЂРµР· СЃРІРѕР№СЃС‚РІР° Maven:</p>
+<pre><code class="language-xml">&lt;properties&gt;
+    &lt;skipUTs&gt;false&lt;/skipUTs&gt;
+    &lt;skipITs&gt;false&lt;/skipITs&gt;
+&lt;/properties&gt;
+</code></pre>
+<ul>
+<li><code>maven-surefire-plugin</code> С‡РёС‚Р°РµС‚ <code>&lt;skipTests&gt;${skipUTs}&lt;/skipTests&gt;</code>;</li>
+<li><code>maven-failsafe-plugin</code> С‡РёС‚Р°РµС‚ <code>&lt;skipITs&gt;${skipITs}&lt;/skipITs&gt;</code>.</li>
+</ul>
+<p>Р”РѕРїРѕР»РЅРёС‚РµР»СЊРЅРѕ Surefire РёСЃРєР»СЋС‡Р°РµС‚ РёРЅС‚РµРіСЂР°С†РёРѕРЅРЅС‹Рµ С‚РµСЃС‚С‹ РїРѕ РёРјРµРЅРё:</p>
+<pre><code class="language-xml">&lt;excludes&gt;
+    &lt;exclude&gt;**/IT*.java&lt;/exclude&gt;
+    &lt;exclude&gt;**/*IT.java&lt;/exclude&gt;
+    &lt;exclude&gt;**/*ITCase.java&lt;/exclude&gt;
+&lt;/excludes&gt;
+</code></pre>
+<p>Failsafe, РЅР°РѕР±РѕСЂРѕС‚, РІРєР»СЋС‡Р°РµС‚ С‚РѕР»СЊРєРѕ РёС…:</p>
+<pre><code class="language-xml">&lt;includes&gt;
+    &lt;include&gt;**/IT*.java&lt;/include&gt;
+    &lt;include&gt;**/*IT.java&lt;/include&gt;
+    &lt;include&gt;**/*ITCase.java&lt;/include&gt;
+&lt;/includes&gt;
+</code></pre>
+<h3>4.2. Р­С‚Р°РїС‹ Jenkinsfile</h3>
+<table>
+<thead>
+<tr>
+<th>Р­С‚Р°Рї</th>
+<th>РљРѕРјР°РЅРґР°</th>
+<th>Р§С‚Рѕ РІС‹РїРѕР»РЅСЏРµС‚СЃСЏ</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Checkout</code></td>
+<td><code>checkout scm</code></td>
+<td>РџРѕР»СѓС‡РµРЅРёРµ РёСЃС…РѕРґРЅРѕРіРѕ РєРѕРґР°</td>
+</tr>
+<tr>
+<td><code>Toolchain</code></td>
+<td><code>java -version</code>, <code>mvn -version</code>, <code>git --version</code></td>
+<td>РџСЂРѕРІРµСЂРєР° РѕРєСЂСѓР¶РµРЅРёСЏ Р°РіРµРЅС‚Р°</td>
+</tr>
+<tr>
+<td><code>Unit Tests</code></td>
+<td><code>mvn -B -ntp clean test -DskipITs=true</code></td>
+<td>РўРѕР»СЊРєРѕ РјРѕРґСѓР»СЊРЅС‹Рµ С‚РµСЃС‚С‹ Surefire</td>
+</tr>
+<tr>
+<td><code>Integration Tests</code></td>
+<td><code>mvn -B -ntp verify -DskipUTs=true -DskipITs=false</code></td>
+<td>РўРѕР»СЊРєРѕ РёРЅС‚РµРіСЂР°С†РёРѕРЅРЅС‹Рµ С‚РµСЃС‚С‹ Failsafe; Surefire РїСЂРѕРїСѓСЃРєР°РµС‚СЃСЏ</td>
+</tr>
+<tr>
+<td><code>Generate Reports</code></td>
+<td><code>surefire-report:report-only</code>, <code>surefire-report:failsafe-report-only</code>, <code>jacoco:report</code></td>
+<td>HTML-РѕС‚С‡С‘С‚С‹</td>
+</tr>
+</tbody></table>
+<p>РџСЂРёРЅС†РёРїРёР°Р»СЊРЅС‹Рµ РјРѕРјРµРЅС‚С‹:</p>
+<ol>
+<li><code>clean</code> РІС‹РїРѕР»РЅСЏРµС‚СЃСЏ С‚РѕР»СЊРєРѕ РЅР° СЌС‚Р°РїРµ <code>Unit Tests</code>.</li>
+<li>РќР° СЌС‚Р°РїРµ <code>Integration Tests</code> РєРѕРјР°РЅРґР° <code>clean</code> <strong>РЅРµ РёСЃРїРѕР»СЊР·СѓРµС‚СЃСЏ</strong>, РїРѕСЌС‚РѕРјСѓ
+СѓР¶Рµ СЃРєРѕРјРїРёР»РёСЂРѕРІР°РЅРЅС‹Рµ РєР»Р°СЃСЃС‹ Рё РѕС‚С‡С‘С‚С‹ Surefire РЅРµ СѓРґР°Р»СЏСЋС‚СЃСЏ.</li>
+<li>Р’ РєРѕРјР°РЅРґРµ РёРЅС‚РµРіСЂР°С†РёРѕРЅРЅС‹С… С‚РµСЃС‚РѕРІ <code>-DskipUTs=true</code> РѕС‚РєР»СЋС‡Р°РµС‚ Surefire.</li>
+<li>Failsafe Р·Р°РїСѓСЃРєР°РµС‚ С‚РѕР»СЊРєРѕ <code>*IT.java</code>.</li>
+<li>РџРѕРІС‚РѕСЂРЅРѕРіРѕ РІС‹РїРѕР»РЅРµРЅРёСЏ РјРѕРґСѓР»СЊРЅС‹С… С‚РµСЃС‚РѕРІ РЅРµС‚.</li>
+</ol>
+<h3>4.3. Р”РѕРєР°Р·Р°С‚РµР»СЊСЃС‚РІРѕ РѕС‚СЃСѓС‚СЃС‚РІРёСЏ РїРѕРІС‚РѕСЂРЅРѕРіРѕ Р·Р°РїСѓСЃРєР°</h3>
+<p>РџРµСЂРІС‹Р№ СЌС‚Р°Рї:</p>
+<pre><code class="language-text">[INFO] Running by.edu.example.taskmanager.service.TaskServiceTest
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+</code></pre>
+<p>Р’С‚РѕСЂРѕР№ СЌС‚Р°Рї:</p>
+<pre><code class="language-text">[INFO] --- surefire:3.6.1:test (default-test) @ task-manager-cicd ---
+[INFO] Tests are skipped.
+
+[INFO] --- failsafe:3.6.1:integration-test (default) @ task-manager-cicd ---
+[INFO] Running by.edu.example.taskmanager.web.TaskControllerIT
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+</code></pre>
+<p>РЎС‚СЂРѕРєР° <code>Tests are skipped.</code> РѕС‚РЅРѕСЃРёС‚СЃСЏ Рє Surefire: РјРѕРґСѓР»СЊРЅС‹Рµ С‚РµСЃС‚С‹ РЅР° РІС‚РѕСЂРѕРј
+СЌС‚Р°РїРµ РЅРµ РІС‹РїРѕР»РЅСЏСЋС‚СЃСЏ. Failsafe РІС‹РїРѕР»РЅСЏРµС‚ СЂРѕРІРЅРѕ 11 РёРЅС‚РµРіСЂР°С†РёРѕРЅРЅС‹С… С‚РµСЃС‚РѕРІ.
+РС‚РѕРіРѕ 14 + 11 = 25 С‚РµСЃС‚РѕРІ, РєР°Р¶РґС‹Р№ С‚РµСЃС‚ РІС‹РїРѕР»РЅРµРЅ РѕРґРёРЅ СЂР°Р·.</p>
+<h3>4.4. РџСѓР±Р»РёРєР°С†РёСЏ СЂРµР·СѓР»СЊС‚Р°С‚РѕРІ РІ Jenkins</h3>
+<p>Р’ Р±Р»РѕРєРµ <code>post { always { ... } }</code>:</p>
+<pre><code class="language-groovy">junit(
+    allowEmptyResults: true,
+    testResults: &#39;target/surefire-reports/TEST-*.xml,target/failsafe-reports/TEST-*.xml&#39;
+)
+archiveArtifacts(
+    artifacts: &#39;target/surefire-reports/**,target/failsafe-reports/**,target/site/**,target/jacoco.exec&#39;,
+    allowEmptyArchive: true
+)
+</code></pre>
+<p>JAR Р°СЂС…РёРІРёСЂСѓРµС‚СЃСЏ С‚РѕР»СЊРєРѕ РїСЂРё СѓСЃРїРµС…Рµ:</p>
+<pre><code class="language-groovy">post {
+    success {
+        archiveArtifacts(
+            artifacts: &#39;target/task-manager-cicd-1.0.0.jar&#39;,
+            fingerprint: true
+        )
+    }
+}
+</code></pre>
+<hr>
+<h2>5. Р’С‹РїРѕР»РЅРµРЅРёРµ РІР°СЂРёР°РЅС‚Р° в„– 3 РІ Р»Р°Р±РѕСЂР°С‚РѕСЂРЅРѕР№ СЂР°Р±РѕС‚Рµ в„– 2 (GitHub Actions)</h2>
+<h3>5.1. Р§С‚Рѕ РґРѕР±Р°РІР»РµРЅРѕ</h3>
+<p>Р’ <code>.github/workflows/ci.yml</code> РґРѕР±Р°РІР»РµРЅС‹ С‚СЂРё СЌР»РµРјРµРЅС‚Р°, СЃРІСЏР·Р°РЅРЅС‹Рµ СЃ Failsafe:</p>
+<ol>
+<li>РЁР°Рі С„РѕСЂРјРёСЂРѕРІР°РЅРёСЏ HTML-РѕС‚С‡С‘С‚Р°:</li>
+</ol>
+<pre><code class="language-yaml">- name: Generate Failsafe HTML report
+  if: always()
+  shell: pwsh
+  run: |
+    if (Test-Path &#39;target/failsafe-reports&#39;) {
+      mvn -B -ntp surefire-report:failsafe-report-only -DoutputName=failsafe-report
+      if ($LASTEXITCODE -ne 0) {
+        exit $LASTEXITCODE
+      }
+    } else {
+      Write-Host &#39;Failsafe reports are absent.&#39;
+    }
+</code></pre>
+<ol start="2">
+<li>РћС‚РґРµР»СЊРЅС‹Р№ Р°СЂС‚РµС„Р°РєС‚ С‚РѕР»СЊРєРѕ СЃ РѕС‚С‡С‘С‚Р°РјРё Failsafe:</li>
+</ol>
+<pre><code class="language-yaml">- name: Upload Failsafe reports
+  if: always()
+  uses: actions/upload-artifact@v7
+  with:
+    name: failsafe-reports-windows
+    path: |
+      target/failsafe-reports/**
+      target/site/failsafe-report.html
+    if-no-files-found: warn
+    retention-days: 7
+</code></pre>
+<ol start="3">
+<li>РћС‚С‡С‘С‚С‹ Surefire Рё JaCoCo РІС‹РЅРµСЃРµРЅС‹ РІ РѕС‚РґРµР»СЊРЅС‹Р№ Р°СЂС‚РµС„Р°РєС‚
+<code>test-reports-windows</code>:</li>
+</ol>
+<pre><code class="language-yaml">- name: Upload Surefire and coverage reports
+  if: always()
+  uses: actions/upload-artifact@v7
+  with:
+    name: test-reports-windows
+    path: |
+      target/surefire-reports/**
+      target/site/surefire-report.html
+      target/site/jacoco/**
+    if-no-files-found: warn
+    retention-days: 7
+</code></pre>
+<h3>5.2. РџРѕС‡РµРјСѓ <code>if: always()</code></h3>
+<p>РЁР°Рі РїСѓР±Р»РёРєР°С†РёРё РІС‹РїРѕР»РЅСЏРµС‚СЃСЏ РґР°Р¶Рµ РїСЂРё РїР°РґРµРЅРёРё РёРЅС‚РµРіСЂР°С†РёРѕРЅРЅС‹С… С‚РµСЃС‚РѕРІ. Р­С‚Рѕ РІР°Р¶РЅРѕ:
+РёРјРµРЅРЅРѕ РїСЂРё РѕС€РёР±РєРµ РѕС‚С‡С‘С‚ Failsafe РѕСЃРѕР±РµРЅРЅРѕ РЅСѓР¶РµРЅ РґР»СЏ РґРёР°РіРЅРѕСЃС‚РёРєРё. Р•СЃР»Рё Р±С‹ С€Р°Рі
+РёРјРµР» СЃС‚Р°РЅРґР°СЂС‚РЅРѕРµ СѓСЃР»РѕРІРёРµ <code>success()</code>, С‚Рѕ РїСЂРё РїР°РґРµРЅРёРё Failsafe РѕС‚С‡С‘С‚ Р±С‹
+С‚РµСЂСЏР»СЃСЏ.</p>
+<p>РџСЂРё СЌС‚РѕРј <code>if-no-files-found: warn</code> РЅРµ СЃРєСЂС‹РІР°РµС‚ РѕС‚СЃСѓС‚СЃС‚РІРёРµ РѕС‚С‡С‘С‚РѕРІ: GitHub
+Actions РІС‹РІРѕРґРёС‚ РїСЂРµРґСѓРїСЂРµР¶РґРµРЅРёРµ, Р° С€Р°Рі С„РѕСЂРјРёСЂРѕРІР°РЅРёСЏ HTML-РѕС‚С‡С‘С‚Р° РїРµС‡Р°С‚Р°РµС‚
+<code>Failsafe reports are absent.</code>. Р­С‚Рѕ РѕСЃРѕР·РЅР°РЅРЅР°СЏ РґРёР°РіРЅРѕСЃС‚РёС‡РµСЃРєР°СЏ СЂРµР°РєС†РёСЏ, Р° РЅРµ
+РјРѕР»С‡Р°Р»РёРІРѕРµ В«СѓСЃРїРµС€РЅРѕРµВ» Р·Р°РІРµСЂС€РµРЅРёРµ.</p>
+<h3>5.3. РС‚РѕРіРѕРІС‹Рµ Р°СЂС‚РµС„Р°РєС‚С‹ GitHub Actions</h3>
+<table>
+<thead>
+<tr>
+<th>РђСЂС‚РµС„Р°РєС‚</th>
+<th>РЎРѕРґРµСЂР¶РёРјРѕРµ</th>
+<th>РЈСЃР»РѕРІРёРµ</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>test-reports-windows</code></td>
+<td>Surefire XML + Surefire HTML + JaCoCo HTML</td>
+<td><code>always()</code></td>
+</tr>
+<tr>
+<td><code>failsafe-reports-windows</code></td>
+<td>Failsafe XML + Failsafe HTML</td>
+<td><code>always()</code></td>
+</tr>
+<tr>
+<td><code>task-manager-jar</code></td>
+<td>РСЃРїРѕР»РЅСЏРµРјС‹Р№ JAR</td>
+<td><code>success()</code></td>
+</tr>
+</tbody></table>
+<hr>
+<h2>6. РџРѕР»РѕР¶РёС‚РµР»СЊРЅС‹Р№ СЃС†РµРЅР°СЂРёР№: СЂРµР·СѓР»СЊС‚Р°С‚С‹ Р»РѕРєР°Р»СЊРЅРѕР№ РїСЂРѕРІРµСЂРєРё</h2>
+<h3>6.1. РџРѕР»РЅР°СЏ СЃР±РѕСЂРєР°</h3>
+<p>РљРѕРјР°РЅРґР°:</p>
+<pre><code class="language-text">mvn -B -ntp clean verify
+</code></pre>
+<p>Р РµР·СѓР»СЊС‚Р°С‚:</p>
+<pre><code class="language-text">[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+</code></pre>
+<p>РС‚РѕРі: <strong>25 С‚РµСЃС‚РѕРІ, 0 РѕС€РёР±РѕРє, 0 РїР°РґРµРЅРёР№, 0 РїСЂРѕРїСѓСЃРєРѕРІ</strong>.</p>
+<h3>6.2. Р Р°Р·РґРµР»СЊРЅС‹Р№ Р·Р°РїСѓСЃРє</h3>
+<table>
+<thead>
+<tr>
+<th>РЁР°Рі</th>
+<th>РљРѕРјР°РЅРґР°</th>
+<th>Р РµР·СѓР»СЊС‚Р°С‚</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>РњРѕРґСѓР»СЊРЅС‹Рµ С‚РµСЃС‚С‹</td>
+<td><code>mvn -B -ntp clean test -DskipITs=true</code></td>
+<td>14 С‚РµСЃС‚РѕРІ, BUILD SUCCESS</td>
+</tr>
+<tr>
+<td>РРЅС‚РµРіСЂР°С†РёРѕРЅРЅС‹Рµ С‚РµСЃС‚С‹</td>
+<td><code>mvn -B -ntp verify -DskipUTs=true -DskipITs=false</code></td>
+<td>Surefire: <code>Tests are skipped</code>; Failsafe: 11 С‚РµСЃС‚РѕРІ, BUILD SUCCESS</td>
+</tr>
+</tbody></table>
+<h3>6.3. РЎС„РѕСЂРјРёСЂРѕРІР°РЅРЅС‹Рµ РѕС‚С‡С‘С‚С‹</h3>
+<table>
+<thead>
+<tr>
+<th>Р¤Р°Р№Р»</th>
+<th>РќР°Р·РЅР°С‡РµРЅРёРµ</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>target/surefire-reports/TEST-by.edu.example.taskmanager.service.TaskServiceTest.xml</code></td>
+<td>XML-РѕС‚С‡С‘С‚ РјРѕРґСѓР»СЊРЅС‹С… С‚РµСЃС‚РѕРІ</td>
+</tr>
+<tr>
+<td><code>target/failsafe-reports/TEST-by.edu.example.taskmanager.web.TaskControllerIT.xml</code></td>
+<td>XML-РѕС‚С‡С‘С‚ РёРЅС‚РµРіСЂР°С†РёРѕРЅРЅС‹С… С‚РµСЃС‚РѕРІ</td>
+</tr>
+<tr>
+<td><code>target/site/surefire-report.html</code></td>
+<td>HTML-РѕС‚С‡С‘С‚ РјРѕРґСѓР»СЊРЅС‹С… С‚РµСЃС‚РѕРІ</td>
+</tr>
+<tr>
+<td><code>target/site/failsafe-report.html</code></td>
+<td>HTML-РѕС‚С‡С‘С‚ РёРЅС‚РµРіСЂР°С†РёРѕРЅРЅС‹С… С‚РµСЃС‚РѕРІ</td>
+</tr>
+<tr>
+<td><code>target/site/jacoco/index.html</code></td>
+<td>HTML-РѕС‚С‡С‘С‚ РїРѕРєСЂС‹С‚РёСЏ JaCoCo</td>
+</tr>
+<tr>
+<td><code>target/jacoco.exec</code></td>
+<td>Р”Р°РЅРЅС‹Рµ РїРѕРєСЂС‹С‚РёСЏ</td>
+</tr>
+</tbody></table>
+<h3>6.4. РџРѕРєСЂС‹С‚РёРµ РєРѕРґР° JaCoCo</h3>
+<p>РџРѕ РґР°РЅРЅС‹Рј <code>target/site/jacoco/jacoco.csv</code>:</p>
+<table>
+<thead>
+<tr>
+<th>РњРµС‚СЂРёРєР°</th>
+<th align="right">РџРѕРєСЂС‹С‚Рѕ</th>
+<th align="right">Р’СЃРµРіРѕ</th>
+<th align="right">РџСЂРѕС†РµРЅС‚</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>РРЅСЃС‚СЂСѓРєС†РёРё</td>
+<td align="right">466</td>
+<td align="right">505</td>
+<td align="right">92,3 %</td>
+</tr>
+<tr>
+<td>Р’РµС‚РІР»РµРЅРёСЏ</td>
+<td align="right">24</td>
+<td align="right">34</td>
+<td align="right">70,6 %</td>
+</tr>
+<tr>
+<td>РЎС‚СЂРѕРєРё</td>
+<td align="right">96</td>
+<td align="right">104</td>
+<td align="right">92,3 %</td>
+</tr>
+<tr>
+<td>РњРµС‚РѕРґС‹</td>
+<td align="right">38</td>
+<td align="right">41</td>
+<td align="right">92,7 %</td>
+</tr>
+<tr>
+<td>РљР»Р°СЃСЃС‹</td>
+<td align="right">13</td>
+<td align="right">13</td>
+<td align="right">100 %</td>
+</tr>
+</tbody></table>
+<p>РџРѕРєСЂС‹С‚РёРµ РЅРµ СЏРІР»СЏРµС‚СЃСЏ СЃР°РјРѕС†РµР»СЊСЋ: 100 % РїРѕРєСЂС‹С‚РёСЏ СЃС‚СЂРѕРє РЅРµ РіР°СЂР°РЅС‚РёСЂСѓРµС‚
+РѕС‚СЃСѓС‚СЃС‚РІРёСЏ РґРµС„РµРєС‚РѕРІ. РћРґРЅР°РєРѕ РІ РґР°РЅРЅРѕРј РїСЂРѕРµРєС‚Рµ РІС‹СЃРѕРєРѕРµ РїРѕРєСЂС‹С‚РёРµ РїРѕРґС‚РІРµСЂР¶РґР°РµС‚,
+С‡С‚Рѕ С‚РµСЃС‚С‹ РґРµР№СЃС‚РІРёС‚РµР»СЊРЅРѕ РІС‹РїРѕР»РЅСЏСЋС‚ Р±РёР·РЅРµСЃ-Р»РѕРіРёРєСѓ Рё HTTP-РєРѕРЅС‚СЂРѕР»Р»РµСЂ.</p>
+<h3>6.5. РСЃРїРѕР»РЅСЏРµРјС‹Р№ JAR</h3>
+<table>
+<thead>
+<tr>
+<th>РџР°СЂР°РјРµС‚СЂ</th>
+<th>Р—РЅР°С‡РµРЅРёРµ</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Р¤Р°Р№Р»</td>
+<td><code>target/task-manager-cicd-1.0.0.jar</code></td>
+</tr>
+<tr>
+<td>Р Р°Р·РјРµСЂ</td>
+<td>22 683 730 Р±Р°Р№С‚</td>
+</tr>
+<tr>
+<td>SHA-256</td>
+<td><code>8CA33CD6DB56FFE2CA5C0BEBBD52CE5527E0279E0CFD5DCA44E72EAA0241CAE6</code></td>
+</tr>
+</tbody></table>
+<h3>6.6. РџСЂРѕРІРµСЂРєР° Р·Р°РїСѓСЃРєР° РїСЂРёР»РѕР¶РµРЅРёСЏ</h3>
+<p>JAR Р·Р°РїСѓС‰РµРЅ РєРѕРјР°РЅРґРѕР№ <code>java -jar target/task-manager-cicd-1.0.0.jar</code>.
+РџСЂРёР»РѕР¶РµРЅРёРµ СЃС‚Р°СЂС‚РѕРІР°Р»Рѕ РЅР° РїРѕСЂС‚Сѓ 8080.</p>
+<table>
+<thead>
+<tr>
+<th>Р—Р°РїСЂРѕСЃ</th>
+<th>РљРѕРґ РѕС‚РІРµС‚Р°</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>GET /api/tasks</code></td>
+<td>200</td>
+</tr>
+<tr>
+<td><code>POST /api/tasks</code> СЃ РєРѕСЂСЂРµРєС‚РЅС‹Рј JSON</td>
+<td>201</td>
+</tr>
+<tr>
+<td><code>GET /api/tasks/1</code></td>
+<td>200</td>
+</tr>
+<tr>
+<td><code>GET /api/tasks?priority=HIGH</code></td>
+<td>200</td>
+</tr>
+<tr>
+<td><code>GET /api/tasks?priority=URGENT</code></td>
+<td>400</td>
+</tr>
+<tr>
+<td><code>GET /api/tasks/999999</code></td>
+<td>404</td>
+</tr>
+</tbody></table>
+<p>РџСЂРёРјРµСЂ СЃРѕР·РґР°РЅРЅРѕР№ Р·Р°РґР°С‡Рё:</p>
+<pre><code class="language-json">{
+  &quot;id&quot;: 1,
+  &quot;title&quot;: &quot;HTTP check&quot;,
+  &quot;description&quot;: &quot;runtime&quot;,
+  &quot;status&quot;: &quot;NEW&quot;,
+  &quot;priority&quot;: &quot;HIGH&quot;,
+  &quot;createdAt&quot;: &quot;2026-12-05T19:59:40.301229900Z&quot;
+}
+</code></pre>
+<hr>
+<h2>7. РћС‚СЂРёС†Р°С‚РµР»СЊРЅС‹Рµ СЃС†РµРЅР°СЂРёРё Рё РґРёР°РіРЅРѕСЃС‚РёРєР°</h2>
+<h3>7.1. РЎС†РµРЅР°СЂРёР№ в„– 1. РќРµСѓСЃРїРµС€РЅС‹Р№ РјРѕРґСѓР»СЊРЅС‹Р№ С‚РµСЃС‚</h3>
+<p><strong>Р§С‚Рѕ РёР·РјРµРЅРµРЅРѕ:</strong> РІ <code>TaskServiceTest</code> РѕР¶РёРґР°РµРјРѕРµ Р·РЅР°С‡РµРЅРёРµ РїСЂРёРѕСЂРёС‚РµС‚Р° Р·Р°РјРµРЅРµРЅРѕ
+СЃ <code>NORMAL</code> РЅР° <code>LOW</code>.</p>
+<p><strong>РљРѕРјР°РЅРґР°:</strong></p>
+<pre><code class="language-text">mvn -B -ntp clean test -DskipITs=true
+</code></pre>
+<p><strong>Р¤Р°РєС‚РёС‡РµСЃРєРёР№ СЂРµР·СѓР»СЊС‚Р°С‚:</strong></p>
+<pre><code class="language-text">[ERROR] Tests run: 14, Failures: 1, Errors: 0, Skipped: 0
+[ERROR] TaskServiceTest.createAssignsIdNormalizesTextAndDefaultsPriority:30
+        expected: &lt;LOW&gt; but was: &lt;NORMAL&gt;
+[ERROR] BUILD FAILURE
+[ERROR] Failed to execute goal ...maven-surefire-plugin...: There are test failures.
+</code></pre>
+<p><strong>Р”РёР°РіРЅРѕСЃС‚РёРєР°:</strong> РѕС€РёР±РєР° РЅР°С…РѕРґРёС‚СЃСЏ РЅР° СЌС‚Р°РїРµ <code>Unit Tests</code>, РІ РјРѕРґСѓР»СЊРЅРѕРј С‚РµСЃС‚Рµ.
+Maven Р·Р°РІРµСЂС€РёР»СЃСЏ СЃ РЅРµРЅСѓР»РµРІС‹Рј РєРѕРґРѕРј, РїРѕСЌС‚РѕРјСѓ Jenkins РѕСЃС‚Р°РЅРѕРІРёС‚ Pipeline Рё РЅРµ
+РїРµСЂРµР№РґС‘С‚ Рє <code>Integration Tests</code>. Р‘Р»РѕРє <code>post { always { ... } }</code> РїСЂРё СЌС‚РѕРј
+РѕРїСѓР±Р»РёРєСѓРµС‚ СѓР¶Рµ СЃС„РѕСЂРјРёСЂРѕРІР°РЅРЅС‹Рµ XML-РѕС‚С‡С‘С‚С‹ Surefire.</p>
+<p><strong>РСЃРїСЂР°РІР»РµРЅРёРµ:</strong> РІРѕР·РІСЂР°С‰РµРЅРѕ РѕР¶РёРґР°РµРјРѕРµ Р·РЅР°С‡РµРЅРёРµ <code>NORMAL</code>; РїРѕРІС‚РѕСЂРЅС‹Р№ Р·Р°РїСѓСЃРє
+РґР°Р» 14 СѓСЃРїРµС€РЅС‹С… С‚РµСЃС‚РѕРІ.</p>
+<h3>7.2. РЎС†РµРЅР°СЂРёР№ в„– 2. РќРµСѓСЃРїРµС€РЅС‹Р№ РёРЅС‚РµРіСЂР°С†РёРѕРЅРЅС‹Р№ С‚РµСЃС‚</h3>
+<p><strong>Р§С‚Рѕ РёР·РјРµРЅРµРЅРѕ:</strong> РІ <code>TaskControllerIT</code> РѕР¶РёРґР°РµРјРѕРµ Р·РЅР°С‡РµРЅРёРµ РїСЂРёРѕСЂРёС‚РµС‚Р° Р·Р°РјРµРЅРµРЅРѕ
+СЃ <code>NORMAL</code> РЅР° <code>LOW</code>.</p>
+<p><strong>РљРѕРјР°РЅРґС‹:</strong></p>
+<pre><code class="language-text">mvn -B -ntp clean test -DskipITs=true
+mvn -B -ntp verify -DskipUTs=true -DskipITs=false
+</code></pre>
+<p><strong>Р¤Р°РєС‚РёС‡РµСЃРєРёР№ СЂРµР·СѓР»СЊС‚Р°С‚:</strong></p>
+<pre><code class="language-text">[INFO] --- surefire:3.6.1:test (default-test) ---
+[INFO] Tests are skipped.
+
+[ERROR] Tests run: 11, Failures: 1, Errors: 0, Skipped: 0
+[ERROR] TaskControllerIT.createAndReadTaskThroughHttp:43
+        expected: &lt;LOW&gt; but was: &lt;NORMAL&gt;
+[ERROR] BUILD FAILURE
+[ERROR] Failed to execute goal ...maven-failsafe-plugin:3.6.1:verify...
+</code></pre>
+<p><strong>Р”РёР°РіРЅРѕСЃС‚РёРєР°:</strong> РјРѕРґСѓР»СЊРЅС‹Рµ С‚РµСЃС‚С‹ РїСЂРѕС€Р»Рё, РёРЅС‚РµРіСЂР°С†РёРѕРЅРЅС‹Р№ С‚РµСЃС‚ СѓРїР°Р». Р­С‚Рѕ
+РїРѕРґС‚РІРµСЂР¶РґР°РµС‚, С‡С‚Рѕ СЌС‚Р°РїС‹ РґРµР№СЃС‚РІРёС‚РµР»СЊРЅРѕ СЂР°Р·РґРµР»РµРЅС‹: РѕС€РёР±РєР° РІ <code>*IT.java</code> РЅРµ
+РјР°СЃРєРёСЂСѓРµС‚СЃСЏ РјРѕРґСѓР»СЊРЅС‹РјРё С‚РµСЃС‚Р°РјРё. Failsafe СЃС„РѕСЂРјРёСЂРѕРІР°Р» XML-РѕС‚С‡С‘С‚ СЃ РёРЅС„РѕСЂРјР°С†РёРµР№
+Рѕ РїР°РґРµРЅРёРё, РєРѕС‚РѕСЂС‹Р№ Р·Р°С‚РµРј РїСѓР±Р»РёРєСѓРµС‚СЃСЏ РІ Jenkins Рё РѕС‚РґРµР»СЊРЅС‹Рј Р°СЂС‚РµС„Р°РєС‚РѕРј РІ
+GitHub Actions.</p>
+<p><strong>РСЃРїСЂР°РІР»РµРЅРёРµ:</strong> РІРѕР·РІСЂР°С‰РµРЅРѕ РѕР¶РёРґР°РµРјРѕРµ Р·РЅР°С‡РµРЅРёРµ <code>NORMAL</code>; РїРѕРІС‚РѕСЂРЅС‹Р№ Р·Р°РїСѓСЃРє
+РґР°Р» 11 СѓСЃРїРµС€РЅС‹С… РёРЅС‚РµРіСЂР°С†РёРѕРЅРЅС‹С… С‚РµСЃС‚РѕРІ.</p>
+<h3>7.3. РЎС†РµРЅР°СЂРёР№ в„– 3. РћС‚СЃСѓС‚СЃС‚РІСѓРµС‚ РѕС‚С‡С‘С‚ Failsafe</h3>
+<p><strong>РџСЂРѕРІРµСЂРєР°:</strong></p>
+<pre><code class="language-powershell">Test-Path .\target\failsafe-reports
+Test-Path .\target\site\failsafe-report.html
+</code></pre>
+<p>Р•СЃР»Рё РєР°С‚Р°Р»РѕРі РѕС‚СЃСѓС‚СЃС‚РІСѓРµС‚, РІ GitHub Actions С€Р°Рі С„РѕСЂРјРёСЂРѕРІР°РЅРёСЏ РѕС‚С‡С‘С‚Р° РІС‹РІРѕРґРёС‚:</p>
+<pre><code class="language-text">Failsafe reports are absent.
+</code></pre>
+<p>Р° С€Р°Рі Р·Р°РіСЂСѓР·РєРё Р°СЂС‚РµС„Р°РєС‚Р° Р·Р°РІРµСЂС€Р°РµС‚СЃСЏ СЃ РїСЂРµРґСѓРїСЂРµР¶РґРµРЅРёРµРј <code>if-no-files-found: warn</code>. Р­С‚Рѕ РєРѕРЅС‚СЂРѕР»РёСЂСѓРµРјРѕРµ РїРѕРІРµРґРµРЅРёРµ: Pipeline РЅРµ РґРѕР»Р¶РµРЅ СЃС‡РёС‚Р°С‚СЊ РѕС‚СЃСѓС‚СЃС‚РІРёРµ
+РѕС‚С‡С‘С‚Р° РЅРѕСЂРјР°Р»СЊРЅС‹Рј СЂРµР·СѓР»СЊС‚Р°С‚РѕРј, РЅРѕ Рё РЅРµ РґРѕР»Р¶РµРЅ С‚РµСЂСЏС‚СЊ РѕСЃС‚Р°Р»СЊРЅС‹Рµ Р°СЂС‚РµС„Р°РєС‚С‹.</p>
+<p>Р’ Jenkins Р°РЅР°Р»РѕРіРёС‡РЅР°СЏ СЃРёС‚СѓР°С†РёСЏ РІРёРґРЅР° РїРѕ <code>junit(allowEmptyResults: true)</code>:
+СЃР±РѕСЂРєР° РјРѕР¶РµС‚ РЅРµ СѓРїР°СЃС‚СЊ С‚РѕР»СЊРєРѕ РёР·-Р·Р° РѕС‚СЃСѓС‚СЃС‚РІРёСЏ XML, РїРѕСЌС‚РѕРјСѓ РЅР°Р»РёС‡РёРµ Рё
+СЃРѕРґРµСЂР¶РёРјРѕРµ РѕС‚С‡С‘С‚РѕРІ РЅСѓР¶РЅРѕ РїСЂРѕРІРµСЂСЏС‚СЊ РѕС‚РґРµР»СЊРЅРѕ.</p>
+<h3>7.4. РЎС†РµРЅР°СЂРёР№ в„– 4. РќРµРІРµСЂРЅС‹Р№ РїСѓС‚СЊ Рє JAR</h3>
+<p><strong>Р§С‚Рѕ РёР·РјРµРЅРµРЅРѕ:</strong> РІ <code>archiveArtifacts</code> РІСЂРµРјРµРЅРЅРѕ СѓРєР°Р·Р°РЅ РЅРµРІРµСЂРЅС‹Р№ РїСѓС‚СЊ
+<code>target/incorrect-name.jar</code>.</p>
+<p><strong>РћР¶РёРґР°РµРјРѕРµ РїРѕРІРµРґРµРЅРёРµ:</strong> Jenkins РЅРµ РЅР°С…РѕРґРёС‚ С„Р°Р№Р» Рё СЃРѕРѕР±С‰Р°РµС‚ РѕР± РѕС€РёР±РєРµ
+Р°СЂС…РёРІРёСЂРѕРІР°РЅРёСЏ. РџСЂРѕРІРµСЂРєР° С„Р°РєС‚РёС‡РµСЃРєРѕРіРѕ РёРјРµРЅРё:</p>
+<pre><code class="language-powershell">Get-ChildItem .\target\*.jar
+</code></pre>
+<p><strong>РСЃРїСЂР°РІР»РµРЅРёРµ:</strong> РїСѓС‚СЊ РІРѕР·РІСЂР°С‰С‘РЅ РЅР°
+<code>target/task-manager-cicd-1.0.0.jar</code>.</p>
+<hr>
+<h2>8. РџСЂРѕС‚РѕРєРѕР» РїСЂРѕРІРµСЂРєРё</h2>
+<h3>8.1. РџРѕР»РѕР¶РёС‚РµР»СЊРЅС‹Рµ СЃС†РµРЅР°СЂРёРё</h3>
+<table>
+<thead>
+<tr>
+<th>в„–</th>
+<th>Р”РµР№СЃС‚РІРёРµ</th>
+<th>РћР¶РёРґР°РµРјС‹Р№ СЂРµР·СѓР»СЊС‚Р°С‚</th>
+<th>Р¤Р°РєС‚РёС‡РµСЃРєРёР№ СЂРµР·СѓР»СЊС‚Р°С‚</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td><code>mvn -B -ntp clean verify</code></td>
+<td>BUILD SUCCESS, 25 С‚РµСЃС‚РѕРІ</td>
+<td>Р’С‹РїРѕР»РЅРµРЅРѕ</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>mvn -B -ntp clean test -DskipITs=true</code></td>
+<td>14 РјРѕРґСѓР»СЊРЅС‹С… С‚РµСЃС‚РѕРІ</td>
+<td>Р’С‹РїРѕР»РЅРµРЅРѕ</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>mvn -B -ntp verify -DskipUTs=true -DskipITs=false</code></td>
+<td>Surefire РїСЂРѕРїСѓС‰РµРЅ, 11 РёРЅС‚РµРіСЂР°С†РёРѕРЅРЅС‹С… С‚РµСЃС‚РѕРІ</td>
+<td>Р’С‹РїРѕР»РЅРµРЅРѕ</td>
+</tr>
+<tr>
+<td>4</td>
+<td>РџСЂРѕРІРµСЂРєР° <code>target/surefire-reports</code></td>
+<td>XML-РѕС‚С‡С‘С‚ СЃСѓС‰РµСЃС‚РІСѓРµС‚</td>
+<td>Р’С‹РїРѕР»РЅРµРЅРѕ</td>
+</tr>
+<tr>
+<td>5</td>
+<td>РџСЂРѕРІРµСЂРєР° <code>target/failsafe-reports</code></td>
+<td>XML-РѕС‚С‡С‘С‚ СЃСѓС‰РµСЃС‚РІСѓРµС‚</td>
+<td>Р’С‹РїРѕР»РЅРµРЅРѕ</td>
+</tr>
+<tr>
+<td>6</td>
+<td>РџСЂРѕРІРµСЂРєР° <code>target/site/jacoco/index.html</code></td>
+<td>HTML-РѕС‚С‡С‘С‚ СЃСѓС‰РµСЃС‚РІСѓРµС‚</td>
+<td>Р’С‹РїРѕР»РЅРµРЅРѕ</td>
+</tr>
+<tr>
+<td>7</td>
+<td>РџСЂРѕРІРµСЂРєР° JAR</td>
+<td>Р¤Р°Р№Р» СЃСѓС‰РµСЃС‚РІСѓРµС‚, SHA-256 РІС‹С‡РёСЃР»СЏРµС‚СЃСЏ</td>
+<td>Р’С‹РїРѕР»РЅРµРЅРѕ</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Р—Р°РїСѓСЃРє JAR Рё REST-Р·Р°РїСЂРѕСЃС‹</td>
+<td>200/201/400/404 РїРѕ СЃС†РµРЅР°СЂРёСЏРј</td>
+<td>Р’С‹РїРѕР»РЅРµРЅРѕ</td>
+</tr>
+<tr>
+<td>9</td>
+<td>РџСЂРѕРІРµСЂРєР° YAML workflow</td>
+<td>РЎРёРЅС‚Р°РєСЃРёСЃ РєРѕСЂСЂРµРєС‚РµРЅ</td>
+<td>Р’С‹РїРѕР»РЅРµРЅРѕ (<code>js-yaml</code>)</td>
+</tr>
+</tbody></table>
+<h3>8.2. РћС‚СЂРёС†Р°С‚РµР»СЊРЅС‹Рµ СЃС†РµРЅР°СЂРёРё</h3>
+<table>
+<thead>
+<tr>
+<th>в„–</th>
+<th>РљРѕРЅС‚СЂРѕР»РёСЂСѓРµРјР°СЏ РѕС€РёР±РєР°</th>
+<th>РџСЂРѕСЏРІР»РµРЅРёРµ</th>
+<th>Р”РёР°РіРЅРѕСЃС‚РёРєР°</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>РќРµРІРµСЂРЅРѕРµ РѕР¶РёРґР°РЅРёРµ РІ РјРѕРґСѓР»СЊРЅРѕРј С‚РµСЃС‚Рµ</td>
+<td><code>Unit Tests</code> в†’ BUILD FAILURE, 1 failure</td>
+<td>Surefire XML, СЃРѕРѕР±С‰РµРЅРёРµ <code>expected: &lt;LOW&gt; but was: &lt;NORMAL&gt;</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>РќРµРІРµСЂРЅРѕРµ РѕР¶РёРґР°РЅРёРµ РІ РёРЅС‚РµРіСЂР°С†РёРѕРЅРЅРѕРј С‚РµСЃС‚Рµ</td>
+<td><code>Integration Tests</code> в†’ BUILD FAILURE, 1 failure</td>
+<td>Failsafe XML, Surefire <code>Tests are skipped</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>РћС‚СЃСѓС‚СЃС‚РІСѓРµС‚ РєР°С‚Р°Р»РѕРі Failsafe-РѕС‚С‡С‘С‚РѕРІ</td>
+<td>РџСЂРµРґСѓРїСЂРµР¶РґРµРЅРёРµ, СЃРѕРѕР±С‰РµРЅРёРµ <code>Failsafe reports are absent.</code></td>
+<td>РџСЂРѕРІРµСЂРєР° <code>Test-Path</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>РќРµРІРµСЂРЅС‹Р№ РїСѓС‚СЊ Рє JAR</td>
+<td>РћС€РёР±РєР°/РїСЂРµРґСѓРїСЂРµР¶РґРµРЅРёРµ Р°СЂС…РёРІРёСЂРѕРІР°РЅРёСЏ</td>
+<td>РЎРІРµСЂРєР° СЃ <code>Get-ChildItem target/*.jar</code></td>
+</tr>
+</tbody></table>
+<hr>
+<h2>9. Р—Р°РїСѓСЃРє РЅР° СѓС‡РµР±РЅРѕРј СЃС‚РµРЅРґРµ</h2>
+<h3>9.1. Jenkins</h3>
+<ol>
+<li>РЈР±РµРґРёС‚СЊСЃСЏ, С‡С‚Рѕ Jenkins РґРѕСЃС‚СѓРїРµРЅ РїРѕ Р°РґСЂРµСЃСѓ <code>http://localhost:8888</code>.</li>
+<li>РџСЂРѕРІРµСЂРёС‚СЊ, С‡С‚Рѕ Р°РіРµРЅС‚ <code>windows-java21-agent</code> РёРјРµРµС‚ СЃС‚Р°С‚СѓСЃ <code>Online</code>.</li>
+<li>РџСЂРѕРІРµСЂРёС‚СЊ РЅР° Р°РіРµРЅС‚Рµ <code>java -version</code>, <code>mvn -version</code>, <code>git --version</code>.</li>
+<li>РЎРѕР·РґР°С‚СЊ Pipeline-Р·Р°РґР°РЅРёРµ <code>Task-Manager-Priority-CI</code>.</li>
+<li>Р’С‹Р±СЂР°С‚СЊ <code>Pipeline script from SCM</code>, СѓРєР°Р·Р°С‚СЊ Git-СЂРµРїРѕР·РёС‚РѕСЂРёР№ Рё РІРµС‚РєСѓ.</li>
+<li>РЈРєР°Р·Р°С‚СЊ <code>Script Path = Jenkinsfile</code>.</li>
+<li>Р—Р°РїСѓСЃС‚РёС‚СЊ <code>Build Now</code>.</li>
+<li>РџСЂРѕРІРµСЂРёС‚СЊ СЌС‚Р°РїС‹ <code>Unit Tests</code>, <code>Integration Tests</code>, <code>Generate Reports</code>.</li>
+<li>РћС‚РєСЂС‹С‚СЊ СЂРµР·СѓР»СЊС‚Р°С‚С‹ JUnit, РѕС‚С‡С‘С‚С‹ Surefire/Failsafe Рё JaCoCo.</li>
+<li>РЎРєР°С‡Р°С‚СЊ JAR РёР· СЂР°Р·РґРµР»Р° Artifacts.</li>
+</ol>
+<h3>9.2. GitHub Actions</h3>
+<ol>
+<li>РћС‚РїСЂР°РІРёС‚СЊ РїСЂРѕРµРєС‚ РІ GitHub-СЂРµРїРѕР·РёС‚РѕСЂРёР№.</li>
+<li>РЈР±РµРґРёС‚СЊСЃСЏ, С‡С‚Рѕ <code>.github/workflows/ci.yml</code> РЅР°С…РѕРґРёС‚СЃСЏ РІ РІРµС‚РєРµ <code>main</code> РёР»Рё
+<code>feature/**</code>.</li>
+<li>Р’С‹РїРѕР»РЅРёС‚СЊ <code>push</code> РёР»Рё СЃРѕР·РґР°С‚СЊ Pull Request РІ <code>main</code>.</li>
+<li>РџСЂРё РЅРµРѕР±С…РѕРґРёРјРѕСЃС‚Рё Р·Р°РїСѓСЃС‚РёС‚СЊ РІСЂСѓС‡РЅСѓСЋ С‡РµСЂРµР· <code>workflow_dispatch</code>.</li>
+<li>РЎРєР°С‡Р°С‚СЊ Р°СЂС‚РµС„Р°РєС‚С‹ <code>test-reports-windows</code>, <code>failsafe-reports-windows</code>,
+<code>task-manager-jar</code>.</li>
+</ol>
+<hr>
+<h2>10. РћС‚РІРµС‚С‹ РЅР° РєРѕРЅС‚СЂРѕР»СЊРЅС‹Рµ РІРѕРїСЂРѕСЃС‹ (РєСЂР°С‚РєРѕ)</h2>
+<p><strong>Р§С‚Рѕ С‚Р°РєРѕРµ РЅРµРїСЂРµСЂС‹РІРЅР°СЏ РёРЅС‚РµРіСЂР°С†РёСЏ?</strong><br>РџСЂР°РєС‚РёРєР° СЂРµРіСѓР»СЏСЂРЅРѕР№ Р°РІС‚РѕРјР°С‚РёС‡РµСЃРєРѕР№ СЃР±РѕСЂРєРё Рё РїСЂРѕРІРµСЂРєРё РёР·РјРµРЅРµРЅРёР№ РєРѕРґР° РїСЂРё
+РєР°Р¶РґРѕРј РєРѕРјРјРёС‚Рµ, РїРѕР·РІРѕР»СЏСЋС‰Р°СЏ СЂР°РЅРѕ РѕР±РЅР°СЂСѓР¶РёРІР°С‚СЊ РґРµС„РµРєС‚С‹ РёРЅС‚РµРіСЂР°С†РёРё.</p>
+<p><strong>Р§РµРј CI РѕС‚Р»РёС‡Р°РµС‚СЃСЏ РѕС‚ Continuous Delivery?</strong><br>CI Р°РІС‚РѕРјР°С‚РёС‡РµСЃРєРё РїСЂРѕРІРµСЂСЏРµС‚ РёР·РјРµРЅРµРЅРёСЏ Рё С„РѕСЂРјРёСЂСѓРµС‚ СЂРµР·СѓР»СЊС‚Р°С‚С‹ СЃР±РѕСЂРєРё. Continuous
+Delivery РґРѕРїРѕР»РЅРёС‚РµР»СЊРЅРѕ РіРѕС‚РѕРІРёС‚ РїСЂРѕРІРµСЂРµРЅРЅСѓСЋ РІРµСЂСЃРёСЋ Рє РІС‹РїСѓСЃРєСѓ. Continuous
+Deployment Р°РІС‚РѕРјР°С‚РёС‡РµСЃРєРё СЂР°Р·РІС‘СЂС‚С‹РІР°РµС‚ РµС‘ Р±РµР· СЂСѓС‡РЅРѕРіРѕ РїРѕРґС‚РІРµСЂР¶РґРµРЅРёСЏ.</p>
+<p><strong>РљР°РєСѓСЋ СЂРѕР»СЊ РІС‹РїРѕР»РЅСЏРµС‚ Jenkins Controller?</strong><br>РџСЂРµРґРѕСЃС‚Р°РІР»СЏРµС‚ РІРµР±-РёРЅС‚РµСЂС„РµР№СЃ, С…СЂР°РЅРёС‚ РєРѕРЅС„РёРіСѓСЂР°С†РёРё, РїР»Р°РЅРёСЂСѓРµС‚ Р·Р°РґР°РЅРёСЏ,
+СЂР°СЃРїСЂРµРґРµР»СЏРµС‚ РёС… РїРѕ Р°РіРµРЅС‚Р°Рј Рё С…СЂР°РЅРёС‚ СЂРµР·СѓР»СЊС‚Р°С‚С‹.</p>
+<p><strong>Р”Р»СЏ С‡РµРіРѕ РёСЃРїРѕР»СЊР·СѓРµС‚СЃСЏ Jenkins Agent?</strong><br>Р­С‚Рѕ РІС‹С‡РёСЃР»РёС‚РµР»СЊРЅС‹Р№ СѓР·РµР», РЅР° РєРѕС‚РѕСЂРѕРј С„Р°РєС‚РёС‡РµСЃРєРё РІС‹РїРѕР»РЅСЏСЋС‚СЃСЏ РєРѕРјР°РЅРґС‹ СЃР±РѕСЂРєРё,
+С‚РµСЃС‚РѕРІ Рё СѓРїР°РєРѕРІРєРё.</p>
+<p><strong>Р§С‚Рѕ С‚Р°РєРѕРµ Executor Рё Workspace?</strong><br>Executor вЂ” СЃР»РѕС‚ РІС‹РїРѕР»РЅРµРЅРёСЏ Р·Р°РґР°РЅРёСЏ РЅР° СѓР·Р»Рµ. Workspace вЂ” СЂР°Р±РѕС‡РёР№ РєР°С‚Р°Р»РѕРі
+Р·Р°РґР°РЅРёСЏ, РіРґРµ СЂР°Р·РјРµС‰Р°СЋС‚СЃСЏ РёСЃС…РѕРґРЅРёРєРё, РєР»Р°СЃСЃС‹, РѕС‚С‡С‘С‚С‹ Рё Р°СЂС‚РµС„Р°РєС‚С‹.</p>
+<p><strong>Р§РµРј Declarative Pipeline РѕС‚Р»РёС‡Р°РµС‚СЃСЏ РѕС‚ Scripted Pipeline?</strong><br>Declarative РёСЃРїРѕР»СЊР·СѓРµС‚ С„РёРєСЃРёСЂРѕРІР°РЅРЅСѓСЋ СЃС‚СЂСѓРєС‚СѓСЂСѓ Р±Р»РѕРєРѕРІ (<code>pipeline</code>, <code>agent</code>,
+<code>stages</code>, <code>post</code>), Scripted вЂ” СЃРІРѕР±РѕРґРЅС‹Р№ Groovy-СЃС†РµРЅР°СЂРёР№.</p>
+<p><strong>РџРѕС‡РµРјСѓ РґР»СЏ Windows Agent РёСЃРїРѕР»СЊР·СѓРµС‚СЃСЏ <code>bat</code>?</strong><br>РџРѕС‚РѕРјСѓ С‡С‚Рѕ РєРѕРјР°РЅРґС‹ РІС‹РїРѕР»РЅСЏСЋС‚СЃСЏ РІ Windows-РѕРєСЂСѓР¶РµРЅРёРё, Р° <code>sh</code> РїСЂРµРґРЅР°Р·РЅР°С‡РµРЅ РґР»СЏ
+Unix-РїРѕРґРѕР±РЅС‹С… СЃРёСЃС‚РµРј.</p>
+<p><strong>Р§РµРј Surefire РѕС‚Р»РёС‡Р°РµС‚СЃСЏ РѕС‚ Failsafe?</strong><br>Surefire Р·Р°РїСѓСЃРєР°РµС‚ РјРѕРґСѓР»СЊРЅС‹Рµ С‚РµСЃС‚С‹ РЅР° С„Р°Р·Рµ <code>test</code> (РїРѕ СѓРјРѕР»С‡Р°РЅРёСЋ <code>*Test.java</code>).
+Failsafe Р·Р°РїСѓСЃРєР°РµС‚ РёРЅС‚РµРіСЂР°С†РёРѕРЅРЅС‹Рµ С‚РµСЃС‚С‹ РЅР° С„Р°Р·Р°С… <code>integration-test</code> Рё
+<code>verify</code> (РїРѕ СѓРјРѕР»С‡Р°РЅРёСЋ <code>*IT.java</code>).</p>
+<p><strong>РџРѕС‡РµРјСѓ РїСЂРёРјРµРЅСЏРµС‚СЃСЏ <code>mvn clean verify</code>?</strong><br><code>clean</code> СѓРґР°Р»СЏРµС‚ СЃС‚Р°СЂС‹Рµ СЂРµР·СѓР»СЊС‚Р°С‚С‹, <code>verify</code> РїСЂРѕС…РѕРґРёС‚ Р¶РёР·РЅРµРЅРЅС‹Р№ С†РёРєР» РґРѕ
+РїСЂРѕРІРµСЂРєРё РёРЅС‚РµРіСЂР°С†РёРѕРЅРЅС‹С… С‚РµСЃС‚РѕРІ Рё С„РѕСЂРјРёСЂРѕРІР°РЅРёСЏ JAR.</p>
+<p><strong>Р”Р»СЏ С‡РµРіРѕ РёСЃРїРѕР»СЊР·СѓРµС‚СЃСЏ JaCoCo?</strong><br>Р”Р»СЏ СЃР±РѕСЂР° РґР°РЅРЅС‹С… Рѕ РїРѕРєСЂС‹С‚РёРё РєРѕРґР° С‚РµСЃС‚Р°РјРё Рё С„РѕСЂРјРёСЂРѕРІР°РЅРёСЏ HTML/XML/CSV-РѕС‚С‡С‘С‚РѕРІ.</p>
+<p><strong>Р§С‚Рѕ С‚Р°РєРѕРµ Р°СЂС‚РµС„Р°РєС‚ СЃР±РѕСЂРєРё?</strong><br>Р¤Р°Р№Р» РёР»Рё РЅР°Р±РѕСЂ С„Р°Р№Р»РѕРІ, СЃРѕС…СЂР°РЅСЏРµРјС‹Р№ РєР°Рє СЂРµР·СѓР»СЊС‚Р°С‚ РІС‹РїРѕР»РЅРµРЅРёСЏ Р·Р°РґР°РЅРёСЏ: JAR,
+XML/HTML-РѕС‚С‡С‘С‚С‹, РґРёР°РіРЅРѕСЃС‚РёС‡РµСЃРєРёРµ РјР°С‚РµСЂРёР°Р»С‹.</p>
+<p><strong>РџРѕС‡РµРјСѓ РѕС‚С‡С‘С‚С‹ РїСѓР±Р»РёРєСѓСЋС‚СЃСЏ СЃ <code>if: always()</code>?</strong><br>Р§С‚РѕР±С‹ СЃРѕС…СЂР°РЅРёС‚СЊ СЂРµР·СѓР»СЊС‚Р°С‚С‹ С‚РµСЃС‚РёСЂРѕРІР°РЅРёСЏ РґР°Р¶Рµ РїСЂРё РїР°РґРµРЅРёРё СЃР±РѕСЂРєРё; РёРјРµРЅРЅРѕ С‚РѕРіРґР°
+РѕРЅРё РѕСЃРѕР±РµРЅРЅРѕ РЅСѓР¶РЅС‹ РґР»СЏ РґРёР°РіРЅРѕСЃС‚РёРєРё.</p>
+<p><strong>РџРѕС‡РµРјСѓ JAR РїСѓР±Р»РёРєСѓРµС‚СЃСЏ С‚РѕР»СЊРєРѕ РїСЂРё <code>success()</code>?</strong><br>JAR РїРѕСЃР»Рµ РЅРµСѓСЃРїРµС€РЅС‹С… С‚РµСЃС‚РѕРІ РЅРµ РґРѕР»Р¶РµРЅ РІРѕСЃРїСЂРёРЅРёРјР°С‚СЊСЃСЏ РєР°Рє РїСЂРѕРІРµСЂРµРЅРЅС‹Р№
+СЂРµР·СѓР»СЊС‚Р°С‚ СЃР±РѕСЂРєРё.</p>
+<p><strong>РџРѕС‡РµРјСѓ РЅРµР»СЊР·СЏ С…СЂР°РЅРёС‚СЊ СЃРµРєСЂРµС‚С‹ РІ YAML/Jenkinsfile?</strong><br>РћРЅРё РїРѕРїР°РґР°СЋС‚ РІ СЂРµРїРѕР·РёС‚РѕСЂРёР№ Рё Р¶СѓСЂРЅР°Р»С‹. РќСѓР¶РЅРѕ РёСЃРїРѕР»СЊР·РѕРІР°С‚СЊ GitHub Secrets,
+Jenkins Credentials Рё РїРµСЂРµРјРµРЅРЅС‹Рµ РѕРєСЂСѓР¶РµРЅРёСЏ.</p>
+<hr>
+<h2>11. Р’С‹РІРѕРґС‹</h2>
+<p>Р’ С…РѕРґРµ СЂР°Р±РѕС‚С‹:</p>
+<ol>
+<li>Р Р°Р·СЂР°Р±РѕС‚Р°РЅ Рё РїСЂРѕРІРµСЂРµРЅ CI-РєРѕРЅРІРµР№РµСЂ Java-РїСЂРёР»РѕР¶РµРЅРёСЏ РЅР° Р±Р°Р·Рµ Spring Boot,
+Maven, JUnit, Surefire, Failsafe Рё JaCoCo.</li>
+<li>Р”Р»СЏ РІР°СЂРёР°РЅС‚Р° в„– 3 Р›Р  в„– 1 СЂРµР°Р»РёР·РѕРІР°РЅС‹ РѕС‚РґРµР»СЊРЅС‹Рµ СЌС‚Р°РїС‹ <code>Unit Tests</code> Рё
+<code>Integration Tests</code>. РџРѕРІС‚РѕСЂРЅС‹Р№ Р·Р°РїСѓСЃРє РјРѕРґСѓР»СЊРЅС‹С… С‚РµСЃС‚РѕРІ РёСЃРєР»СЋС‡С‘РЅ: РЅР° СЌС‚Р°РїРµ
+РёРЅС‚РµРіСЂР°С†РёРѕРЅРЅС‹С… С‚РµСЃС‚РѕРІ Surefire РїСЂРѕРїСѓСЃРєР°РµС‚СЃСЏ (<code>Tests are skipped</code>), Р°
+Failsafe РІС‹РїРѕР»РЅСЏРµС‚ С‚РѕР»СЊРєРѕ <code>*IT.java</code>.</li>
+<li>Р”Р»СЏ РІР°СЂРёР°РЅС‚Р° в„– 3 Р›Р  в„– 2 СЂРµР°Р»РёР·РѕРІР°РЅР° РѕС‚РґРµР»СЊРЅР°СЏ РїСѓР±Р»РёРєР°С†РёСЏ РѕС‚С‡С‘С‚РѕРІ Failsafe:
+HTML-РѕС‚С‡С‘С‚, РѕС‚РґРµР»СЊРЅС‹Р№ Р°СЂС‚РµС„Р°РєС‚ <code>failsafe-reports-windows</code> Рё СЃРѕС…СЂР°РЅРµРЅРёРµ
+РѕС‚С‡С‘С‚РѕРІ РїСЂРё РЅРµСѓСЃРїРµС€РЅРѕР№ СЃР±РѕСЂРєРµ.</li>
+<li>РџРѕРґС‚РІРµСЂР¶РґРµРЅР° СЂР°Р±РѕС‚РѕСЃРїРѕСЃРѕР±РЅРѕСЃС‚СЊ РїРѕР»РЅРѕРіРѕ С†РёРєР»Р°: 25 С‚РµСЃС‚РѕРІ, BUILD SUCCESS,
+JAR, РѕС‚С‡С‘С‚С‹ Surefire/Failsafe/JaCoCo, РїРѕРєСЂС‹С‚РёРµ СЃС‚СЂРѕРє 92,3 %.</li>
+<li>РџСЂРѕРІРµСЂРµРЅС‹ РїРѕР»РѕР¶РёС‚РµР»СЊРЅС‹Рµ Рё РѕС‚СЂРёС†Р°С‚РµР»СЊРЅС‹Рµ СЃС†РµРЅР°СЂРёРё; РґР»СЏ РєР°Р¶РґРѕРіРѕ РѕРїСЂРµРґРµР»РµРЅС‹
+РїСЂРёР·РЅР°Рє РѕС€РёР±РєРё, РёСЃС‚РѕС‡РЅРёРє РґРёР°РіРЅРѕСЃС‚РёРєРё Рё СЃРїРѕСЃРѕР± СѓСЃС‚СЂР°РЅРµРЅРёСЏ.</li>
+<li>РџРѕРєР°Р·Р°РЅРѕ, С‡С‚Рѕ СЂР°Р·РґРµР»РµРЅРёРµ С‚РµСЃС‚РѕРІС‹С… СЌС‚Р°РїРѕРІ РЅРµ С‚РѕР»СЊРєРѕ РІС‹РїРѕР»РЅСЏРµС‚ С‚СЂРµР±РѕРІР°РЅРёРµ
+РІР°СЂРёР°РЅС‚Р°, РЅРѕ Рё СѓР»СѓС‡С€Р°РµС‚ РґРёР°РіРЅРѕСЃС‚РёРєСѓ: РѕС€РёР±РєР° РјРѕРґСѓР»СЊРЅРѕРіРѕ С‚РµСЃС‚Р° РЅРµ СЃРјРµС€РёРІР°РµС‚СЃСЏ
+СЃ РѕС€РёР±РєРѕР№ РёРЅС‚РµРіСЂР°С†РёРѕРЅРЅРѕРіРѕ, Р° РѕС‚С‡С‘С‚С‹ РѕР±РѕРёС… РІРёРґРѕРІ СЃРѕС…СЂР°РЅСЏСЋС‚СЃСЏ РѕС‚РґРµР»СЊРЅРѕ.</li>
+</ol>
+<hr>
+<h2>РџСЂРёР»РѕР¶РµРЅРёРµ Рђ. РћСЃРЅРѕРІРЅС‹Рµ РєРѕРјР°РЅРґС‹</h2>
+<pre><code class="language-powershell"># РџРѕР»РЅР°СЏ РїСЂРѕРІРµСЂРєР°
+mvn -B -ntp clean verify
+
+# РўРѕР»СЊРєРѕ РјРѕРґСѓР»СЊРЅС‹Рµ С‚РµСЃС‚С‹
+mvn -B -ntp clean test -DskipITs=true
+
+# РўРѕР»СЊРєРѕ РёРЅС‚РµРіСЂР°С†РёРѕРЅРЅС‹Рµ С‚РµСЃС‚С‹
+mvn -B -ntp verify -DskipUTs=true -DskipITs=false
+
+# HTML-РѕС‚С‡С‘С‚С‹
+mvn -B -ntp surefire-report:report-only -DoutputName=surefire-report
+mvn -B -ntp surefire-report:failsafe-report-only -DoutputName=failsafe-report
+mvn -B -ntp jacoco:report
+
+# РџСЂРѕРІРµСЂРєР° JAR
+Get-ChildItem .\target\*.jar
+Get-FileHash .\target\task-manager-cicd-1.0.0.jar -Algorithm SHA256
+
+# РџСЂРѕРІРµСЂРєР° РѕС‚С‡С‘С‚РѕРІ
+Test-Path .\target\surefire-reports
+Test-Path .\target\failsafe-reports
+Test-Path .\target\site\jacoco\index.html
+</code></pre>
+<h2>РџСЂРёР»РѕР¶РµРЅРёРµ Р‘. Р¤Р°Р№Р»С‹ РєРѕРЅС„РёРіСѓСЂР°С†РёРё</h2>
+<ul>
+<li><code>Jenkinsfile</code> вЂ” Declarative Pipeline РґР»СЏ Jenkins.</li>
+<li><code>.github/workflows/ci.yml</code> вЂ” Workflow РґР»СЏ GitHub Actions.</li>
+<li><code>pom.xml</code> вЂ” Р·Р°РІРёСЃРёРјРѕСЃС‚Рё, Surefire, Failsafe, JaCoCo.</li>
+<li><code>scripts/verify-variant3.ps1</code> вЂ” Р»РѕРєР°Р»СЊРЅР°СЏ РїСЂРѕРІРµСЂРєР° СЂР°Р·РґРµР»СЊРЅРѕРіРѕ Р·Р°РїСѓСЃРєР°.</li>
+</ul>
+
+</body>
+</html>

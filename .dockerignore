@@ -1,0 +1,7 @@
+.git
+.gitignore
+.idea
+.vscode
+*.iml
+target/*
+!target/task-manager-cicd-1.0.0.jar

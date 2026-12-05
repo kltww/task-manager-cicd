@@ -1,0 +1,18 @@
+# Результаты сборки Maven
+target/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Локальные инструменты и журналы
+.tools/
+*.log
+*.tmp
+# Журналы, приложенные как доказательства выполнения работы
+!docs/evidence/*.log
+
+# ОС
+.DS_Store
+Thumbs.db

@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <!--
+        Учебный проект task-manager-cicd.
+        Родительский POM Spring Boot задаёт согласованные версии зависимостей
+        и основных Maven-плагинов.
+    -->
+    <parent>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-parent</artifactId>
+        <version>3.5.16</version>
+        <relativePath/>
+    </parent>
+
+    <groupId>by.edu.example</groupId>
+    <artifactId>task-manager-cicd</artifactId>
+    <version>1.0.0</version>
+    <name>task-manager-cicd</name>
+    <description>Учебное REST-приложение Task Manager для лабораторных работ по CI</description>
+
+    <properties>
+        <java.version>21</java.version>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+
+        <!-- Версии подключаемых плагинов -->
+        <surefire.version>3.6.1</surefire.version>
+        <failsafe.version>3.6.1</failsafe.version>
+        <jacoco.version>0.8.15</jacoco.version>
+
+        <!--
+            Флаги для раздельного запуска тестов.
+            Индивидуальное задание № 3 (лабораторная работа № 1):
+            модульные тесты запускаются отдельным этапом,
+            интеграционные — отдельным, без повторного выполнения.
+        -->
+        <skipUTs>false</skipUTs>
+        <skipITs>false</skipITs>
+    </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-validation</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <!-- Исполняемый JAR Spring Boot -->
+            <plugin>
+                <groupId>org.springframework.boot</groupId>
+                <artifactId>spring-boot-maven-plugin</artifactId>
+            </plugin>
+
+            <!-- Компиляция с target Java 21 -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-compiler-plugin</artifactId>
+                <configuration>
+                    <release>${java.version}</release>
+                </configuration>
+            </plugin>
+
+            <!--
+                Модульные тесты Surefire.
+                skipUTs=true позволяет пропустить только модульные тесты
+                на этапе интеграционной проверки.
+            -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>${surefire.version}</version>
+                <configuration>
+                    <skipTests>${skipUTs}</skipTests>
+                    <!--
+                        @{argLine} подставляет javaagent JaCoCo, подготовленный
+                        плагином jacoco-maven-plugin на фазе initialize.
+                    -->
+                    <argLine>@{argLine} -Dfile.encoding=UTF-8</argLine>
+                    <excludes>
+                        <exclude>**/IT*.java</exclude>
+                        <exclude>**/*IT.java</exclude>
+                        <exclude>**/*ITCase.java</exclude>
+                    </excludes>
+                </configuration>
+            </plugin>
+
+            <!--
+                Интеграционные тесты Failsafe.
+                Плагин выполняет классы *IT.java на фазах integration-test
+                и verify. skipITs=true позволяет пропустить только их.
+            -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-failsafe-plugin</artifactId>
+                <version>${failsafe.version}</version>
+                <configuration>
+                    <skipITs>${skipITs}</skipITs>
+                    <argLine>@{argLine} -Dfile.encoding=UTF-8</argLine>
+                    <includes>
+                        <include>**/IT*.java</include>
+                        <include>**/*IT.java</include>
+                        <include>**/*ITCase.java</include>
+                    </includes>
+                </configuration>
+                <!--
+                    Привязка целей integration-test и verify к жизненному циклу
+                    уже выполнена в spring-boot-starter-parent. Повторно
+                    объявлять execution не нужно.
+                -->
+            </plugin>
+
+            <!-- Анализ покрытия кода -->
+            <plugin>
+                <groupId>org.jacoco</groupId>
+                <artifactId>jacoco-maven-plugin</artifactId>
+                <version>${jacoco.version}</version>
+                <executions>
+                    <execution>
+                        <id>prepare-agent</id>
+                        <goals>
+                            <goal>prepare-agent</goal>
+                        </goals>
+                    </execution>
+                    <execution>
+                        <id>report</id>
+                        <phase>verify</phase>
+                        <goals>
+                            <goal>report</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <!-- HTML-отчёт по результатам модульных и интеграционных тестов -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-report-plugin</artifactId>
+                <version>${surefire.version}</version>
+                <configuration>
+                    <!--
+                        При прямом вызове goal'ов отчёты по умолчанию попадают
+                        в target/reports. Для единообразия с лабораторным
+                        пособием направляем их в target/site.
+                        Имя файла задаётся параметром -DoutputName.
+                    -->
+                    <outputDirectory>${project.build.directory}/site</outputDirectory>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
+</project>
