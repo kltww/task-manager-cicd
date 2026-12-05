@@ -37,6 +37,7 @@ pipeline {
         stage('Fix Git Ownership') {
             steps {
                 bat 'git config --global --add safe.directory C:/Users/Ekaterina/Desktop/6/task-manager-cicd'
+                bat 'git config --global --add safe.directory C:/Users/Ekaterina/Desktop/6/repos/task-manager-cicd.git'
                 bat "git config --global --add safe.directory \"${env.WORKSPACE}\""
             }
         }
