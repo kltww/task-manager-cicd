@@ -168,6 +168,20 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\verify-variant3.ps
    `Online` и имеет Java 21, Maven 3.10.0, Git.
 5. Запустить `Build Now`.
 
+### Фактический локальный запуск
+
+В ходе работы `Jenkinsfile` был выполнен в локальном Jenkins 2.580.1 на
+отдельном JNLP-агенте `windows-java21-agent`:
+
+* сборка `#4` — `SUCCESS`;
+* 25 тестов — 25 passed, 0 failed;
+* 108 файлов отчётов Surefire/Failsafe/JaCoCo и JAR заархивированы.
+
+Скриншоты и журнал: `docs/evidence/17-jenkins-build-4-agent.png`,
+`docs/evidence/18-jenkins-agent-online.png`,
+`docs/evidence/19-jenkins-build-4-tests.png`,
+`docs/evidence/20-jenkins-build-4-console.log`.
+
 ## Запуск в GitHub Actions
 
 1. Отправить проект в GitHub-репозиторий.

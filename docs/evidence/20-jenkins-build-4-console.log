@@ -1,0 +1,343 @@
+Started by user unknown or anonymous
+Obtained Jenkinsfile from git C:\Users\Ekaterina\Desktop\6\task-manager-cicd
+[Pipeline] Start of Pipeline
+[Pipeline] node
+Running on windows-java21-agent in C:\Users\Ekaterina\Desktop\6\.jenkins-demo\agent-work\workspace\Task-Manager-Priority-CI
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Declarative: Checkout SCM)
+[Pipeline] checkout
+Selected Git installation does not exist. Using Default
+The recommended git tool is: NONE
+No credentials specified
+Cloning the remote Git repository
+Cloning repository C:\Users\Ekaterina\Desktop\6\task-manager-cicd
+ > git.exe init C:\Users\Ekaterina\Desktop\6\.jenkins-demo\agent-work\workspace\Task-Manager-Priority-CI # timeout=10
+Fetching upstream changes from C:\Users\Ekaterina\Desktop\6\task-manager-cicd
+ > git.exe --version # timeout=10
+ > git --version # 'git version 2.52.0.windows.1'
+ > git.exe fetch --tags --force --progress -- C:\Users\Ekaterina\Desktop\6\task-manager-cicd +refs/heads/*:refs/remotes/origin/* # timeout=10
+ > git.exe config remote.origin.url C:\Users\Ekaterina\Desktop\6\task-manager-cicd # timeout=10
+ > git.exe config --add remote.origin.fetch +refs/heads/*:refs/remotes/origin/* # timeout=10
+Avoid second fetch
+Checking out Revision 48bc1fb23882ef0903d0c205a57c60641d190815 (refs/remotes/origin/main)
+Commit message: "Improve variant 3 verification script and evidence"
+ > git.exe rev-parse "refs/remotes/origin/main^{commit}" # timeout=10
+ > git.exe config core.sparsecheckout # timeout=10
+ > git.exe checkout -f 48bc1fb23882ef0903d0c205a57c60641d190815 # timeout=10
+ > git.exe rev-list --no-walk 48bc1fb23882ef0903d0c205a57c60641d190815 # timeout=10
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] withEnv
+[Pipeline] {
+[Pipeline] timestamps
+[Pipeline] {
+[Pipeline] timeout
+[2026-12-05T20:43:32.246Z] Timeout set to expire in 45 минут
+[Pipeline] {
+[Pipeline] stage
+[Pipeline] { (Checkout)
+[Pipeline] echo
+[2026-12-05T20:43:32.524Z] Получение исходного кода из Git
+[Pipeline] checkout
+[2026-12-05T20:43:32.568Z] Selected Git installation does not exist. Using Default
+[2026-12-05T20:43:32.569Z] The recommended git tool is: NONE
+[2026-12-05T20:43:32.671Z] No credentials specified
+[2026-12-05T20:43:32.747Z] Fetching changes from the remote Git repository
+[2026-12-05T20:43:33.091Z] Checking out Revision 48bc1fb23882ef0903d0c205a57c60641d190815 (refs/remotes/origin/main)
+[2026-12-05T20:43:33.225Z] Commit message: "Improve variant 3 verification script and evidence"
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Toolchain)
+[Pipeline] echo
+[2026-12-05T20:43:33.490Z] Проверка Java
+[Pipeline] bat
+[2026-12-05T20:43:32.680Z]  > git.exe rev-parse --resolve-git-dir C:\Users\Ekaterina\Desktop\6\.jenkins-demo\agent-work\workspace\Task-Manager-Priority-CI\.git # timeout=10
+[2026-12-05T20:43:32.805Z]  > git.exe config remote.origin.url C:\Users\Ekaterina\Desktop\6\task-manager-cicd # timeout=10
+[2026-12-05T20:43:32.865Z] Fetching upstream changes from C:\Users\Ekaterina\Desktop\6\task-manager-cicd
+[2026-12-05T20:43:32.865Z]  > git.exe --version # timeout=10
+[2026-12-05T20:43:32.909Z]  > git --version # 'git version 2.52.0.windows.1'
+[2026-12-05T20:43:32.910Z]  > git.exe fetch --tags --force --progress -- C:\Users\Ekaterina\Desktop\6\task-manager-cicd +refs/heads/*:refs/remotes/origin/* # timeout=10
+[2026-12-05T20:43:33.037Z]  > git.exe rev-parse "refs/remotes/origin/main^{commit}" # timeout=10
+[2026-12-05T20:43:33.094Z]  > git.exe config core.sparsecheckout # timeout=10
+[2026-12-05T20:43:33.148Z]  > git.exe checkout -f 48bc1fb23882ef0903d0c205a57c60641d190815 # timeout=10
+[2026-12-05T20:43:34.105Z] 
+[2026-12-05T20:43:34.105Z] C:\Users\Ekaterina\Desktop\6\.jenkins-demo\agent-work\workspace\Task-Manager-Priority-CI>java -version 
+[2026-12-05T20:43:34.105Z] openjdk version "25.0.5" 2026-10-20 LTS
+[2026-12-05T20:43:34.105Z] OpenJDK Runtime Environment Temurin-25.0.5+8 (build 25.0.5+8-LTS)
+[2026-12-05T20:43:34.106Z] OpenJDK 64-Bit Server VM Temurin-25.0.5+8 (build 25.0.5+8-LTS, mixed mode, sharing)
+[Pipeline] echo
+[2026-12-05T20:43:34.202Z] Проверка Maven
+[Pipeline] bat
+[2026-12-05T20:43:34.542Z] 
+[2026-12-05T20:43:34.542Z] C:\Users\Ekaterina\Desktop\6\.jenkins-demo\agent-work\workspace\Task-Manager-Priority-CI>mvn -version 
+[2026-12-05T20:43:35.129Z] Apache Maven 3.10.0 (c43a36b8d67be7e0805a411bc0898af1a51f5472)
+[2026-12-05T20:43:35.129Z] Maven home: C:\Users\Ekaterina\Desktop\6\.tools\apache-maven-3.10.0
+[2026-12-05T20:43:35.130Z] Java version: 25.0.5, vendor: Eclipse Adoptium, runtime: C:\Program Files\Eclipse Adoptium\jdk-25.0.5.8-hotspot
+[2026-12-05T20:43:35.130Z] Default locale: ru_RU, platform encoding: UTF-8, time zone: Europe/Moscow
+[2026-12-05T20:43:35.130Z] OS name: "windows 11", version: "10.0", arch: "amd64", family: "windows"
+[Pipeline] echo
+[2026-12-05T20:43:35.185Z] Проверка Git
+[Pipeline] bat
+[2026-12-05T20:43:35.505Z] 
+[2026-12-05T20:43:35.506Z] C:\Users\Ekaterina\Desktop\6\.jenkins-demo\agent-work\workspace\Task-Manager-Priority-CI>git --version 
+[2026-12-05T20:43:35.506Z] git version 2.52.0.windows.1
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Unit Tests)
+[Pipeline] echo
+[2026-12-05T20:43:35.706Z] Запуск только модульных тестов Surefire
+[Pipeline] bat
+[2026-12-05T20:43:36.028Z] 
+[2026-12-05T20:43:36.028Z] C:\Users\Ekaterina\Desktop\6\.jenkins-demo\agent-work\workspace\Task-Manager-Priority-CI>mvn -B -ntp clean test -DskipITs=true 
+[2026-12-05T20:43:37.435Z] [INFO] Scanning for projects...
+[2026-12-05T20:43:37.702Z] [INFO] Loaded 24766 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[2026-12-05T20:43:37.968Z] [INFO] 
+[2026-12-05T20:43:37.969Z] [INFO] ------------------< by.edu.example:task-manager-cicd >------------------
+[2026-12-05T20:43:37.969Z] [INFO] Building task-manager-cicd 1.0.0
+[2026-12-05T20:43:37.969Z] [INFO]   from pom.xml
+[2026-12-05T20:43:37.969Z] [INFO] --------------------------------[ jar ]---------------------------------
+[2026-12-05T20:43:38.240Z] [INFO] Loaded 64 auto-discovered prefixes for remote repository apache.snapshots (prefixes-apache.snapshots.txt)
+[2026-12-05T20:43:39.658Z] [INFO] 
+[2026-12-05T20:43:39.658Z] [INFO] --- clean:3.4.1:clean (default-clean) @ task-manager-cicd ---
+[2026-12-05T20:43:39.658Z] [INFO] 
+[2026-12-05T20:43:39.658Z] [INFO] --- jacoco:0.8.15:prepare-agent (prepare-agent) @ task-manager-cicd ---
+[2026-12-05T20:43:39.923Z] [INFO] argLine set to -javaagent:C:\\Users\\Ekaterina\\.m2\\repository\\org\\jacoco\\org.jacoco.agent\\0.8.15\\org.jacoco.agent-0.8.15-runtime.jar=destfile=C:\\Users\\Ekaterina\\Desktop\\6\\.jenkins-demo\\agent-work\\workspace\\Task-Manager-Priority-CI\\target\\jacoco.exec
+[2026-12-05T20:43:39.924Z] [INFO] 
+[2026-12-05T20:43:39.924Z] [INFO] --- resources:3.3.1:resources (default-resources) @ task-manager-cicd ---
+[2026-12-05T20:43:40.190Z] [INFO] Copying 1 resource from src\main\resources to target\classes
+[2026-12-05T20:43:40.191Z] [INFO] Copying 0 resource from src\main\resources to target\classes
+[2026-12-05T20:43:40.191Z] [INFO] 
+[2026-12-05T20:43:40.191Z] [INFO] --- compiler:3.14.1:compile (default-compile) @ task-manager-cicd ---
+[2026-12-05T20:43:40.772Z] [INFO] Recompiling the module because of changed source code.
+[2026-12-05T20:43:40.773Z] [INFO] Compiling 13 source files with javac [debug parameters release 21] to target\classes
+[2026-12-05T20:43:44.146Z] [INFO] 
+[2026-12-05T20:43:44.146Z] [INFO] --- resources:3.3.1:testResources (default-testResources) @ task-manager-cicd ---
+[2026-12-05T20:43:44.146Z] [INFO] skip non existing resourceDirectory C:\Users\Ekaterina\Desktop\6\.jenkins-demo\agent-work\workspace\Task-Manager-Priority-CI\src\test\resources
+[2026-12-05T20:43:44.146Z] [INFO] 
+[2026-12-05T20:43:44.146Z] [INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ task-manager-cicd ---
+[2026-12-05T20:43:44.146Z] [INFO] Recompiling the module because of changed dependency.
+[2026-12-05T20:43:44.146Z] [INFO] Compiling 2 source files with javac [debug parameters release 21] to target\test-classes
+[2026-12-05T20:43:45.592Z] [INFO] 
+[2026-12-05T20:43:45.592Z] [INFO] --- surefire:3.6.1:test (default-test) @ task-manager-cicd ---
+[2026-12-05T20:43:46.599Z] [INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[2026-12-05T20:43:46.599Z] [INFO] 
+[2026-12-05T20:43:46.599Z] [INFO] -------------------------------------------------------
+[2026-12-05T20:43:46.599Z] [INFO]  T E S T S
+[2026-12-05T20:43:46.599Z] [INFO] -------------------------------------------------------
+[2026-12-05T20:43:48.009Z] [INFO] Running by.edu.example.taskmanager.service.TaskServiceTest
+[2026-12-05T20:43:48.009Z] [INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.137 s -- in by.edu.example.taskmanager.service.TaskServiceTest
+[2026-12-05T20:43:48.273Z] [INFO] 
+[2026-12-05T20:43:48.273Z] [INFO] Results:
+[2026-12-05T20:43:48.273Z] [INFO] 
+[2026-12-05T20:43:48.273Z] [INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0
+[2026-12-05T20:43:48.273Z] [INFO] 
+[2026-12-05T20:43:48.273Z] [INFO] ------------------------------------------------------------------------
+[2026-12-05T20:43:48.273Z] [INFO] BUILD SUCCESS
+[2026-12-05T20:43:48.273Z] [INFO] ------------------------------------------------------------------------
+[2026-12-05T20:43:48.273Z] [INFO] Total time:  10.721 s
+[2026-12-05T20:43:48.273Z] [INFO] Finished at: 2026-12-05T23:43:48+03:00
+[2026-12-05T20:43:48.273Z] [INFO] ------------------------------------------------------------------------
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Integration Tests)
+[Pipeline] echo
+[2026-12-05T20:43:48.511Z] Запуск только интеграционных тестов Failsafe
+[Pipeline] bat
+[2026-12-05T20:43:48.848Z] 
+[2026-12-05T20:43:48.848Z] C:\Users\Ekaterina\Desktop\6\.jenkins-demo\agent-work\workspace\Task-Manager-Priority-CI>mvn -B -ntp verify -DskipUTs=true -DskipITs=false 
+[2026-12-05T20:43:50.793Z] [INFO] Scanning for projects...
+[2026-12-05T20:43:50.793Z] [INFO] Loaded 24766 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[2026-12-05T20:43:51.056Z] [INFO] 
+[2026-12-05T20:43:51.056Z] [INFO] ------------------< by.edu.example:task-manager-cicd >------------------
+[2026-12-05T20:43:51.056Z] [INFO] Building task-manager-cicd 1.0.0
+[2026-12-05T20:43:51.056Z] [INFO]   from pom.xml
+[2026-12-05T20:43:51.056Z] [INFO] --------------------------------[ jar ]---------------------------------
+[2026-12-05T20:43:51.342Z] [INFO] Loaded 64 auto-discovered prefixes for remote repository apache.snapshots (prefixes-apache.snapshots.txt)
+[2026-12-05T20:43:58.082Z] [INFO] 
+[2026-12-05T20:43:58.082Z] [INFO] --- jacoco:0.8.15:prepare-agent (prepare-agent) @ task-manager-cicd ---
+[2026-12-05T20:43:58.083Z] [INFO] argLine set to -javaagent:C:\\Users\\Ekaterina\\.m2\\repository\\org\\jacoco\\org.jacoco.agent\\0.8.15\\org.jacoco.agent-0.8.15-runtime.jar=destfile=C:\\Users\\Ekaterina\\Desktop\\6\\.jenkins-demo\\agent-work\\workspace\\Task-Manager-Priority-CI\\target\\jacoco.exec
+[2026-12-05T20:43:58.083Z] [INFO] 
+[2026-12-05T20:43:58.083Z] [INFO] --- resources:3.3.1:resources (default-resources) @ task-manager-cicd ---
+[2026-12-05T20:43:58.083Z] [INFO] Copying 1 resource from src\main\resources to target\classes
+[2026-12-05T20:43:58.083Z] [INFO] Copying 0 resource from src\main\resources to target\classes
+[2026-12-05T20:43:58.083Z] [INFO] 
+[2026-12-05T20:43:58.083Z] [INFO] --- compiler:3.14.1:compile (default-compile) @ task-manager-cicd ---
+[2026-12-05T20:43:58.083Z] [INFO] Nothing to compile - all classes are up to date.
+[2026-12-05T20:43:58.083Z] [INFO] 
+[2026-12-05T20:43:58.083Z] [INFO] --- resources:3.3.1:testResources (default-testResources) @ task-manager-cicd ---
+[2026-12-05T20:43:58.084Z] [INFO] skip non existing resourceDirectory C:\Users\Ekaterina\Desktop\6\.jenkins-demo\agent-work\workspace\Task-Manager-Priority-CI\src\test\resources
+[2026-12-05T20:43:58.085Z] [INFO] 
+[2026-12-05T20:43:58.085Z] [INFO] --- compiler:3.14.1:testCompile (default-testCompile) @ task-manager-cicd ---
+[2026-12-05T20:43:58.085Z] [INFO] Nothing to compile - all classes are up to date.
+[2026-12-05T20:43:58.085Z] [INFO] 
+[2026-12-05T20:43:58.085Z] [INFO] --- surefire:3.6.1:test (default-test) @ task-manager-cicd ---
+[2026-12-05T20:43:58.672Z] [INFO] Tests are skipped.
+[2026-12-05T20:43:58.672Z] [INFO] 
+[2026-12-05T20:43:58.672Z] [INFO] --- jar:3.4.2:jar (default-jar) @ task-manager-cicd ---
+[2026-12-05T20:43:59.260Z] [INFO] Building jar: C:\Users\Ekaterina\Desktop\6\.jenkins-demo\agent-work\workspace\Task-Manager-Priority-CI\target\task-manager-cicd-1.0.0.jar
+[2026-12-05T20:43:59.260Z] [INFO] 
+[2026-12-05T20:43:59.260Z] [INFO] --- spring-boot:3.5.16:repackage (repackage) @ task-manager-cicd ---
+[2026-12-05T20:43:59.260Z] [INFO] Loaded 50 auto-discovered prefixes for remote repository ow2-snapshot (prefixes-ow2-snapshot.txt)
+[2026-12-05T20:44:00.226Z] [INFO] Replacing main artifact C:\Users\Ekaterina\Desktop\6\.jenkins-demo\agent-work\workspace\Task-Manager-Priority-CI\target\task-manager-cicd-1.0.0.jar with repackaged archive, adding nested dependencies in BOOT-INF/.
+[2026-12-05T20:44:00.226Z] [INFO] The original artifact has been renamed to C:\Users\Ekaterina\Desktop\6\.jenkins-demo\agent-work\workspace\Task-Manager-Priority-CI\target\task-manager-cicd-1.0.0.jar.original
+[2026-12-05T20:44:00.226Z] [INFO] 
+[2026-12-05T20:44:00.226Z] [INFO] --- failsafe:3.6.1:integration-test (default) @ task-manager-cicd ---
+[2026-12-05T20:44:00.226Z] [INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[2026-12-05T20:44:00.496Z] [INFO] 
+[2026-12-05T20:44:00.496Z] [INFO] -------------------------------------------------------
+[2026-12-05T20:44:00.496Z] [INFO]  T E S T S
+[2026-12-05T20:44:00.496Z] [INFO] -------------------------------------------------------
+[2026-12-05T20:44:01.911Z] [INFO] Running by.edu.example.taskmanager.web.TaskControllerIT
+[2026-12-05T20:44:01.912Z] 23:44:01.773 [main] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [by.edu.example.taskmanager.web.TaskControllerIT]: TaskControllerIT does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+[2026-12-05T20:44:02.178Z] 23:44:02.035 [main] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration by.edu.example.taskmanager.TaskManagerApplication for test class by.edu.example.taskmanager.web.TaskControllerIT
+[2026-12-05T20:44:02.760Z] 
+[2026-12-05T20:44:02.760Z]   .   ____          _            __ _ _
+[2026-12-05T20:44:02.760Z]  /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+[2026-12-05T20:44:02.760Z] ( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+[2026-12-05T20:44:02.760Z]  \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+[2026-12-05T20:44:02.760Z]   '  |____| .__|_| |_|_| |_\__, | / / / /
+[2026-12-05T20:44:02.760Z]  =========|_|==============|___/=/_/_/_/
+[2026-12-05T20:44:02.760Z] 
+[2026-12-05T20:44:02.760Z]  :: Spring Boot ::               (v3.5.16)
+[2026-12-05T20:44:02.760Z] 
+[2026-12-05T20:44:03.022Z] 2026-12-05T23:44:02.808+03:00  INFO 13124 --- [task-manager-cicd] [           main] b.e.e.taskmanager.web.TaskControllerIT   : Starting TaskControllerIT using Java 25.0.5 with PID 13124 (started by Ekaterina in C:\Users\Ekaterina\Desktop\6\.jenkins-demo\agent-work\workspace\Task-Manager-Priority-CI)
+[2026-12-05T20:44:03.022Z] 2026-12-05T23:44:02.810+03:00  INFO 13124 --- [task-manager-cicd] [           main] b.e.e.taskmanager.web.TaskControllerIT   : No active profile set, falling back to 1 default profile: "default"
+[2026-12-05T20:44:05.607Z] 2026-12-05T23:44:04.888+03:00  INFO 13124 --- [task-manager-cicd] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port 0 (http)
+[2026-12-05T20:44:05.607Z] 2026-12-05T23:44:04.937+03:00  INFO 13124 --- [task-manager-cicd] [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+[2026-12-05T20:44:05.607Z] 2026-12-05T23:44:04.940+03:00  INFO 13124 --- [task-manager-cicd] [           main] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.55]
+[2026-12-05T20:44:05.607Z] 2026-12-05T23:44:05.106+03:00  INFO 13124 --- [task-manager-cicd] [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+[2026-12-05T20:44:05.607Z] 2026-12-05T23:44:05.109+03:00  INFO 13124 --- [task-manager-cicd] [           main] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 2246 ms
+[2026-12-05T20:44:07.040Z] 2026-12-05T23:44:06.710+03:00  INFO 13124 --- [task-manager-cicd] [           main] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port 51728 (http) with context path '/'
+[2026-12-05T20:44:07.040Z] 2026-12-05T23:44:06.729+03:00  INFO 13124 --- [task-manager-cicd] [           main] b.e.e.taskmanager.web.TaskControllerIT   : Started TaskControllerIT in 4.446 seconds (process running for 6.242)
+[2026-12-05T20:44:07.041Z] Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+[2026-12-05T20:44:07.310Z] OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+[2026-12-05T20:44:07.310Z] WARNING: A Java agent has been loaded dynamically (C:\Users\Ekaterina\.m2\repository\net\bytebuddy\byte-buddy-agent\1.17.8\byte-buddy-agent-1.17.8.jar)
+[2026-12-05T20:44:07.310Z] WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+[2026-12-05T20:44:07.310Z] WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+[2026-12-05T20:44:07.310Z] WARNING: Dynamic loading of agents will be disallowed by default in a future release
+[2026-12-05T20:44:09.894Z] 2026-12-05T23:44:09.501+03:00  INFO 13124 --- [task-manager-cicd] [o-auto-1-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+[2026-12-05T20:44:09.894Z] 2026-12-05T23:44:09.504+03:00  INFO 13124 --- [task-manager-cicd] [o-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+[2026-12-05T20:44:09.894Z] 2026-12-05T23:44:09.508+03:00  INFO 13124 --- [task-manager-cicd] [o-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
+[2026-12-05T20:44:10.882Z] [INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 9.251 s -- in by.edu.example.taskmanager.web.TaskControllerIT
+[2026-12-05T20:44:11.476Z] [INFO] 
+[2026-12-05T20:44:11.476Z] [INFO] Results:
+[2026-12-05T20:44:11.476Z] [INFO] 
+[2026-12-05T20:44:11.476Z] [INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0
+[2026-12-05T20:44:11.476Z] [INFO] 
+[2026-12-05T20:44:11.476Z] [INFO] 
+[2026-12-05T20:44:11.476Z] [INFO] --- failsafe:3.6.1:verify (default) @ task-manager-cicd ---
+[2026-12-05T20:44:11.476Z] [INFO] 
+[2026-12-05T20:44:11.476Z] [INFO] --- jacoco:0.8.15:report (report) @ task-manager-cicd ---
+[2026-12-05T20:44:11.476Z] [INFO] Loading execution data file C:\Users\Ekaterina\Desktop\6\.jenkins-demo\agent-work\workspace\Task-Manager-Priority-CI\target\jacoco.exec
+[2026-12-05T20:44:11.739Z] [INFO] Analyzed bundle 'task-manager-cicd' with 13 classes
+[2026-12-05T20:44:12.023Z] [INFO] ------------------------------------------------------------------------
+[2026-12-05T20:44:12.023Z] [INFO] BUILD SUCCESS
+[2026-12-05T20:44:12.023Z] [INFO] ------------------------------------------------------------------------
+[2026-12-05T20:44:12.023Z] [INFO] Total time:  21.654 s
+[2026-12-05T20:44:12.023Z] [INFO] Finished at: 2026-12-05T23:44:11+03:00
+[2026-12-05T20:44:12.023Z] [INFO] ------------------------------------------------------------------------
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Generate Reports)
+[Pipeline] echo
+[2026-12-05T20:44:12.226Z] Формирование HTML-отчёта Surefire
+[Pipeline] bat
+[2026-12-05T20:44:12.567Z] 
+[2026-12-05T20:44:12.567Z] C:\Users\Ekaterina\Desktop\6\.jenkins-demo\agent-work\workspace\Task-Manager-Priority-CI>mvn -B -ntp surefire-report:report-only -DoutputName=surefire-report 
+[2026-12-05T20:44:13.960Z] [INFO] Scanning for projects...
+[2026-12-05T20:44:14.230Z] [INFO] Loaded 24766 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[2026-12-05T20:44:14.820Z] [INFO] 
+[2026-12-05T20:44:14.820Z] [INFO] ------------------< by.edu.example:task-manager-cicd >------------------
+[2026-12-05T20:44:14.820Z] [INFO] Building task-manager-cicd 1.0.0
+[2026-12-05T20:44:14.820Z] [INFO]   from pom.xml
+[2026-12-05T20:44:14.820Z] [INFO] --------------------------------[ jar ]---------------------------------
+[2026-12-05T20:44:14.820Z] [INFO] 
+[2026-12-05T20:44:14.820Z] [INFO] --- surefire-report:3.6.1:report-only (default-cli) @ task-manager-cicd ---
+[2026-12-05T20:44:14.820Z] [INFO] Loaded 64 auto-discovered prefixes for remote repository apache.snapshots (prefixes-apache.snapshots.txt)
+[2026-12-05T20:44:17.397Z] [WARNING] Unable to find a URL to the parent project. The parent menu will NOT be added.
+[2026-12-05T20:44:17.397Z] [INFO] Rendering content with org.apache.maven.skins:maven-fluido-skin:jar:2.0.0-M9 skin
+[2026-12-05T20:44:17.397Z] [WARNING] Unable to locate Test Source XRef to link to -- DISABLED
+[2026-12-05T20:44:17.974Z] [INFO] ------------------------------------------------------------------------
+[2026-12-05T20:44:17.974Z] [INFO] BUILD SUCCESS
+[2026-12-05T20:44:17.974Z] [INFO] ------------------------------------------------------------------------
+[2026-12-05T20:44:17.974Z] [INFO] Total time:  4.018 s
+[2026-12-05T20:44:17.974Z] [INFO] Finished at: 2026-12-05T23:44:17+03:00
+[2026-12-05T20:44:17.974Z] [INFO] ------------------------------------------------------------------------
+[Pipeline] echo
+[2026-12-05T20:44:18.287Z] Формирование HTML-отчёта Failsafe
+[Pipeline] bat
+[2026-12-05T20:44:18.632Z] 
+[2026-12-05T20:44:18.632Z] C:\Users\Ekaterina\Desktop\6\.jenkins-demo\agent-work\workspace\Task-Manager-Priority-CI>mvn -B -ntp surefire-report:failsafe-report-only -DoutputName=failsafe-report 
+[2026-12-05T20:44:20.034Z] [INFO] Scanning for projects...
+[2026-12-05T20:44:20.298Z] [INFO] Loaded 24766 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[2026-12-05T20:44:20.565Z] [INFO] 
+[2026-12-05T20:44:20.565Z] [INFO] ------------------< by.edu.example:task-manager-cicd >------------------
+[2026-12-05T20:44:20.565Z] [INFO] Building task-manager-cicd 1.0.0
+[2026-12-05T20:44:20.565Z] [INFO]   from pom.xml
+[2026-12-05T20:44:20.565Z] [INFO] --------------------------------[ jar ]---------------------------------
+[2026-12-05T20:44:20.565Z] [INFO] 
+[2026-12-05T20:44:20.565Z] [INFO] --- surefire-report:3.6.1:failsafe-report-only (default-cli) @ task-manager-cicd ---
+[2026-12-05T20:44:20.832Z] [INFO] Loaded 64 auto-discovered prefixes for remote repository apache.snapshots (prefixes-apache.snapshots.txt)
+[2026-12-05T20:44:23.417Z] [WARNING] Unable to find a URL to the parent project. The parent menu will NOT be added.
+[2026-12-05T20:44:23.417Z] [INFO] Rendering content with org.apache.maven.skins:maven-fluido-skin:jar:2.0.0-M9 skin
+[2026-12-05T20:44:23.417Z] [WARNING] Unable to locate Test Source XRef to link to -- DISABLED
+[2026-12-05T20:44:24.390Z] [INFO] ------------------------------------------------------------------------
+[2026-12-05T20:44:24.390Z] [INFO] BUILD SUCCESS
+[2026-12-05T20:44:24.390Z] [INFO] ------------------------------------------------------------------------
+[2026-12-05T20:44:24.390Z] [INFO] Total time:  4.246 s
+[2026-12-05T20:44:24.390Z] [INFO] Finished at: 2026-12-05T23:44:24+03:00
+[2026-12-05T20:44:24.390Z] [INFO] ------------------------------------------------------------------------
+[Pipeline] echo
+[2026-12-05T20:44:24.431Z] Формирование HTML-отчёта JaCoCo
+[Pipeline] bat
+[2026-12-05T20:44:24.775Z] 
+[2026-12-05T20:44:24.775Z] C:\Users\Ekaterina\Desktop\6\.jenkins-demo\agent-work\workspace\Task-Manager-Priority-CI>mvn -B -ntp jacoco:report 
+[2026-12-05T20:44:26.162Z] [INFO] Scanning for projects...
+[2026-12-05T20:44:26.420Z] [INFO] Loaded 24766 auto-discovered prefixes for remote repository central (prefixes-central.txt)
+[2026-12-05T20:44:26.683Z] [INFO] 
+[2026-12-05T20:44:26.683Z] [INFO] ------------------< by.edu.example:task-manager-cicd >------------------
+[2026-12-05T20:44:26.683Z] [INFO] Building task-manager-cicd 1.0.0
+[2026-12-05T20:44:26.683Z] [INFO]   from pom.xml
+[2026-12-05T20:44:26.683Z] [INFO] --------------------------------[ jar ]---------------------------------
+[2026-12-05T20:44:26.683Z] [INFO] 
+[2026-12-05T20:44:26.683Z] [INFO] --- jacoco:0.8.15:report (default-cli) @ task-manager-cicd ---
+[2026-12-05T20:44:26.944Z] [INFO] Loaded 64 auto-discovered prefixes for remote repository apache.snapshots (prefixes-apache.snapshots.txt)
+[2026-12-05T20:44:27.898Z] [INFO] Loading execution data file C:\Users\Ekaterina\Desktop\6\.jenkins-demo\agent-work\workspace\Task-Manager-Priority-CI\target\jacoco.exec
+[2026-12-05T20:44:28.164Z] [INFO] Analyzed bundle 'task-manager-cicd' with 13 classes
+[2026-12-05T20:44:28.428Z] [INFO] ------------------------------------------------------------------------
+[2026-12-05T20:44:28.428Z] [INFO] BUILD SUCCESS
+[2026-12-05T20:44:28.428Z] [INFO] ------------------------------------------------------------------------
+[2026-12-05T20:44:28.428Z] [INFO] Total time:  2.238 s
+[2026-12-05T20:44:28.428Z] [INFO] Finished at: 2026-12-05T23:44:28+03:00
+[2026-12-05T20:44:28.428Z] [INFO] ------------------------------------------------------------------------
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] stage
+[Pipeline] { (Declarative: Post Actions)
+[Pipeline] junit
+[2026-12-05T20:44:28.708Z] Recording test results
+[2026-12-05T20:44:31.219Z] [Checks API] No suitable checks publisher found.
+[Pipeline] archiveArtifacts
+[2026-12-05T20:44:31.256Z] Archiving artifacts
+[Pipeline] echo
+[2026-12-05T20:44:32.582Z] Pipeline выполнен успешно.
+[Pipeline] archiveArtifacts
+[2026-12-05T20:44:32.620Z] Archiving artifacts
+[2026-12-05T20:44:34.960Z] Сохраняю отпечатки (fingerprints)
+[Pipeline] }
+[Pipeline] // stage
+[Pipeline] }
+[Pipeline] // timeout
+[Pipeline] }
+[Pipeline] // timestamps
+[Pipeline] }
+[Pipeline] // withEnv
+[Pipeline] }
+[Pipeline] // node
+[Pipeline] End of Pipeline
+Finished: SUCCESS

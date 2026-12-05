@@ -50,15 +50,17 @@
 | Surefire | 3.6.1 |
 | Failsafe | 3.6.1 |
 | JaCoCo | 0.8.15 |
-| Jenkins (целевой стенд) | 2.580.1, агент `windows-java21-agent` |
+| Jenkins локального запуска | 2.580.1, `http://localhost:8888`, отдельный JNLP-агент `windows-java21-agent` |
+| Jenkins целевого стенда | 2.580.1, отдельный агент `windows-java21-agent` |
 | GitHub Actions runner | `windows-latest` |
 | Система контроля версий | Git |
 
-> Примечание. В рабочей папке нет запущенного Jenkins Controller и нет
-> подключённого GitHub-репозитория, поэтому конфигурации Jenkinsfile и
-> workflow проверены статически, а все Maven-команды, которые они выполняют,
-> запущены локально. Это позволяет подтвердить работоспособность сборки,
-> разделения тестов, отчётов и артефактов до запуска на учебном стенде.
+> Примечание. В ходе работы удалось поднять локальный Jenkins 2.580.1,
+> подключить отдельный JNLP-агент `windows-java21-agent` и выполнить
+> `Jenkinsfile` из Git-репозитория. Финальная сборка `#4` прошла на этом
+> агенте: `SUCCESS`, 25 тестов. GitHub Actions требует GitHub-hosted Windows
+> runner и репозиторий на GitHub, поэтому workflow проверен синтаксически и
+> эквивалентными локальными Maven-командами.
 
 ---
 
@@ -388,6 +390,83 @@ JAR запущен командой `java -jar target/task-manager-cicd-1.0.0.ja
 }
 ```
 
+### 6.7. Фактический запуск в Jenkins
+
+Локально был поднят Jenkins 2.580.1 по адресу `http://localhost:8888`.
+Задание `Task-Manager-Priority-CI` настроено как `Pipeline script from SCM`:
+источник — локальный Git-репозиторий проекта, ветка `main`, `Script Path =
+Jenkinsfile`.
+
+Сначала Pipeline был проверен на built-in node (сборка `#3`), а затем был
+настроен отдельный JNLP-агент `windows-java21-agent` с меткой
+`windows-java21-agent`. Метка с built-in node была снята, после чего сборка
+`#4` выполнилась уже на отдельном агенте.
+
+| Сборка | Узел | Статус | Тесты | Длительность |
+|---|---|---|---|---|
+| `#3` | built-in node | `SUCCESS` | 25 passed | 1 мин 23 с |
+| `#4` | `windows-java21-agent` | `SUCCESS` | 25 passed, 0 failed | 1 мин 16 с |
+
+Результат финальной сборки `#4` на агенте:
+
+```text
+Running on windows-java21-agent in ...\agent-work\workspace\Task-Manager-Priority-CI
+...
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+...
+[INFO] Tests are skipped.
+...
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+...
+Recording test results
+Archiving artifacts
+Finished: SUCCESS
+```
+
+| Показатель | Значение |
+|---|---|
+| Номер сборки | `#4` |
+| Узел | `windows-java21-agent` |
+| Статус | `SUCCESS` |
+| Длительность | 76,5 с |
+| Результаты тестов | 25 passed, 0 failed, 0 skipped |
+| Артефакты | 108 файлов: `failsafe-reports`, `site`, `surefire-reports`, `jacoco.exec`, JAR 21,63 MiB |
+
+Скриншоты финальной сборки на агенте:
+
+- `docs/evidence/17-jenkins-build-4-agent.png` — страница успешной сборки;
+- `docs/evidence/18-jenkins-agent-online.png` — агент `windows-java21-agent` в состоянии Online;
+- `docs/evidence/19-jenkins-build-4-tests.png` — 25 успешных тестов.
+
+![Сборка Jenkins #4 на агенте](docs/evidence/17-jenkins-build-4-agent.png)
+
+![Агент windows-java21-agent Online](docs/evidence/18-jenkins-agent-online.png)
+
+![Результаты тестирования сборки #4](docs/evidence/19-jenkins-build-4-tests.png)
+
+Дополнительно сохранены скриншоты первой проверки на built-in node:
+`docs/evidence/11-jenkins-build-3.png`,
+`docs/evidence/12-jenkins-tests-25.png`,
+`docs/evidence/13-jenkins-artifacts.png`.
+
+Полные журналы сборок: `docs/evidence/14-jenkins-build-3-console.log` и
+`docs/evidence/20-jenkins-build-4-console.log`.
+
+#### Диагностика, выполненная при локальном запуске
+
+| Сборка | Ошибка | Причина | Решение |
+|---|---|---|---|
+| `#1` | `Checkout of Git remote ... aborted because it references a local directory` | Jenkins Git Plugin по умолчанию запрещает локальные checkout | Запуск с `-Dhudson.plugins.git.GitSCM.ALLOW_LOCAL_CHECKOUT=true` |
+| `#2` | `"mvn" не является внутренней или внешней командой` | В PATH процесса Jenkins не было Maven | Добавлен `...\.tools\apache-maven-3.10.0\bin` в PATH, Jenkins перезапущен |
+| `#3` | — | — | `SUCCESS` на built-in node, 25 тестов |
+| `#4` | — | — | `SUCCESS` на `windows-java21-agent`, 25 тестов |
+
+Этот пример показывает различие между ошибкой конфигурации Jenkins и ошибкой
+приложения: в `#1` и `#2` Java-код и тесты были корректны, проблема была в
+окружении CI.
+
 ---
 
 ## 7. Отрицательные сценарии и диагностика
@@ -510,6 +589,7 @@ Get-ChildItem .\target\*.jar
 | 7 | Проверка JAR | Файл существует, SHA-256 вычисляется | Выполнено |
 | 8 | Запуск JAR и REST-запросы | 200/201/400/404 по сценариям | Выполнено |
 | 9 | Проверка YAML workflow | Синтаксис корректен | Выполнено (`js-yaml`) |
+| 10 | Запуск `Jenkinsfile` в Jenkins | Сборка SUCCESS, 25 тестов | Выполнено, сборка `#4` на `windows-java21-agent` |
 
 ### 8.2. Отрицательные сценарии
 
@@ -519,10 +599,17 @@ Get-ChildItem .\target\*.jar
 | 2 | Неверное ожидание в интеграционном тесте | `Integration Tests` → BUILD FAILURE, 1 failure | Failsafe XML, Surefire `Tests are skipped` |
 | 3 | Отсутствует каталог Failsafe-отчётов | Предупреждение, сообщение `Failsafe reports are absent.` | Проверка `Test-Path` |
 | 4 | Неверный путь к JAR | Ошибка/предупреждение архивирования | Сверка с `Get-ChildItem target/*.jar` |
+| 5 | Локальный Git checkout запрещён | `Checkout ... aborted because it references a local directory` | `-Dhudson.plugins.git.GitSCM.ALLOW_LOCAL_CHECKOUT=true` |
+| 6 | Maven отсутствует в PATH Jenkins | `"mvn" не является внутренней или внешней командой` | Добавление Maven `bin` в PATH процесса Jenkins |
 
 ---
 
 ## 9. Запуск на учебном стенде
+
+> Локальный запуск Jenkins уже выполнен: сборка `#4` на отдельном агенте
+> `windows-java21-agent` завершилась `SUCCESS`, 25 тестов прошли, отчёты и JAR
+> заархивированы. Ниже приведена последовательность для воспроизведения на
+> учебном стенде.
 
 ### 9.1. Jenkins
 
@@ -625,9 +712,14 @@ Jenkins Credentials и переменные окружения.
    отчётов при неуспешной сборке.
 4. Подтверждена работоспособность полного цикла: 25 тестов, BUILD SUCCESS,
    JAR, отчёты Surefire/Failsafe/JaCoCo, покрытие строк 92,3 %.
-5. Проверены положительные и отрицательные сценарии; для каждого определены
+5. Выполнен фактический запуск `Jenkinsfile` в локальном Jenkins 2.580.1:
+   сборка `#4` на отдельном агенте `windows-java21-agent` завершилась
+   `SUCCESS`, 25 тестов прошли, 108 файлов отчётов и JAR заархивированы.
+   При этом были диагностированы и устранены две ошибки окружения CI: запрет
+   локального Git checkout и отсутствие Maven в PATH.
+6. Проверены положительные и отрицательные сценарии; для каждого определены
    признак ошибки, источник диагностики и способ устранения.
-6. Показано, что разделение тестовых этапов не только выполняет требование
+7. Показано, что разделение тестовых этапов не только выполняет требование
    варианта, но и улучшает диагностику: ошибка модульного теста не смешивается
    с ошибкой интеграционного, а отчёты обоих видов сохраняются отдельно.
 

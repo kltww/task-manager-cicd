@@ -16,6 +16,7 @@
   pre { background: #f5f5f5; border: 1px solid #ccc; padding: 8px; font-family: Consolas, monospace; font-size: 9.5pt; white-space: pre-wrap; }
   code { font-family: Consolas, monospace; font-size: 10pt; }
   blockquote { border-left: 3px solid #999; margin-left: 0; padding-left: 12px; color: #333; }
+  img { max-width: 100%; border: 1px solid #bbb; margin: 0.5em 0; }
   hr { border: 0; border-top: 1px solid #999; margin: 1.2em 0; }
 </style>
 </head>
@@ -109,8 +110,12 @@
 <td>0.8.15</td>
 </tr>
 <tr>
-<td>Jenkins (С†РµР»РµРІРѕР№ СЃС‚РµРЅРґ)</td>
-<td>2.580.1, Р°РіРµРЅС‚ <code>windows-java21-agent</code></td>
+<td>Jenkins Р»РѕРєР°Р»СЊРЅРѕРіРѕ Р·Р°РїСѓСЃРєР°</td>
+<td>2.580.1, <code>http://localhost:8888</code>, РѕС‚РґРµР»СЊРЅС‹Р№ JNLP-Р°РіРµРЅС‚ <code>windows-java21-agent</code></td>
+</tr>
+<tr>
+<td>Jenkins С†РµР»РµРІРѕРіРѕ СЃС‚РµРЅРґР°</td>
+<td>2.580.1, РѕС‚РґРµР»СЊРЅС‹Р№ Р°РіРµРЅС‚ <code>windows-java21-agent</code></td>
 </tr>
 <tr>
 <td>GitHub Actions runner</td>
@@ -122,11 +127,12 @@
 </tr>
 </tbody></table>
 <blockquote>
-<p>РџСЂРёРјРµС‡Р°РЅРёРµ. Р’ СЂР°Р±РѕС‡РµР№ РїР°РїРєРµ РЅРµС‚ Р·Р°РїСѓС‰РµРЅРЅРѕРіРѕ Jenkins Controller Рё РЅРµС‚
-РїРѕРґРєР»СЋС‡С‘РЅРЅРѕРіРѕ GitHub-СЂРµРїРѕР·РёС‚РѕСЂРёСЏ, РїРѕСЌС‚РѕРјСѓ РєРѕРЅС„РёРіСѓСЂР°С†РёРё Jenkinsfile Рё
-workflow РїСЂРѕРІРµСЂРµРЅС‹ СЃС‚Р°С‚РёС‡РµСЃРєРё, Р° РІСЃРµ Maven-РєРѕРјР°РЅРґС‹, РєРѕС‚РѕСЂС‹Рµ РѕРЅРё РІС‹РїРѕР»РЅСЏСЋС‚,
-Р·Р°РїСѓС‰РµРЅС‹ Р»РѕРєР°Р»СЊРЅРѕ. Р­С‚Рѕ РїРѕР·РІРѕР»СЏРµС‚ РїРѕРґС‚РІРµСЂРґРёС‚СЊ СЂР°Р±РѕС‚РѕСЃРїРѕСЃРѕР±РЅРѕСЃС‚СЊ СЃР±РѕСЂРєРё,
-СЂР°Р·РґРµР»РµРЅРёСЏ С‚РµСЃС‚РѕРІ, РѕС‚С‡С‘С‚РѕРІ Рё Р°СЂС‚РµС„Р°РєС‚РѕРІ РґРѕ Р·Р°РїСѓСЃРєР° РЅР° СѓС‡РµР±РЅРѕРј СЃС‚РµРЅРґРµ.</p>
+<p>РџСЂРёРјРµС‡Р°РЅРёРµ. Р’ С…РѕРґРµ СЂР°Р±РѕС‚С‹ СѓРґР°Р»РѕСЃСЊ РїРѕРґРЅСЏС‚СЊ Р»РѕРєР°Р»СЊРЅС‹Р№ Jenkins 2.580.1,
+РїРѕРґРєР»СЋС‡РёС‚СЊ РѕС‚РґРµР»СЊРЅС‹Р№ JNLP-Р°РіРµРЅС‚ <code>windows-java21-agent</code> Рё РІС‹РїРѕР»РЅРёС‚СЊ
+<code>Jenkinsfile</code> РёР· Git-СЂРµРїРѕР·РёС‚РѕСЂРёСЏ. Р¤РёРЅР°Р»СЊРЅР°СЏ СЃР±РѕСЂРєР° <code>#4</code> РїСЂРѕС€Р»Р° РЅР° СЌС‚РѕРј
+Р°РіРµРЅС‚Рµ: <code>SUCCESS</code>, 25 С‚РµСЃС‚РѕРІ. GitHub Actions С‚СЂРµР±СѓРµС‚ GitHub-hosted Windows
+runner Рё СЂРµРїРѕР·РёС‚РѕСЂРёР№ РЅР° GitHub, РїРѕСЌС‚РѕРјСѓ workflow РїСЂРѕРІРµСЂРµРЅ СЃРёРЅС‚Р°РєСЃРёС‡РµСЃРєРё Рё
+СЌРєРІРёРІР°Р»РµРЅС‚РЅС‹РјРё Р»РѕРєР°Р»СЊРЅС‹РјРё Maven-РєРѕРјР°РЅРґР°РјРё.</p>
 </blockquote>
 <hr>
 <h2>3. РЎС‚СЂСѓРєС‚СѓСЂР° РїСЂРѕРµРєС‚Р°</h2>
@@ -536,6 +542,139 @@ Actions РІС‹РІРѕРґРёС‚ РїСЂРµРґСѓРїСЂРµР¶Рґ�
   &quot;createdAt&quot;: &quot;2026-12-05T19:59:40.301229900Z&quot;
 }
 </code></pre>
+<h3>6.7. Р¤Р°РєС‚РёС‡РµСЃРєРёР№ Р·Р°РїСѓСЃРє РІ Jenkins</h3>
+<p>Р›РѕРєР°Р»СЊРЅРѕ Р±С‹Р» РїРѕРґРЅСЏС‚ Jenkins 2.580.1 РїРѕ Р°РґСЂРµСЃСѓ <code>http://localhost:8888</code>.
+Р—Р°РґР°РЅРёРµ <code>Task-Manager-Priority-CI</code> РЅР°СЃС‚СЂРѕРµРЅРѕ РєР°Рє <code>Pipeline script from SCM</code>:
+РёСЃС‚РѕС‡РЅРёРє вЂ” Р»РѕРєР°Р»СЊРЅС‹Р№ Git-СЂРµРїРѕР·РёС‚РѕСЂРёР№ РїСЂРѕРµРєС‚Р°, РІРµС‚РєР° <code>main</code>, <code>Script Path = Jenkinsfile</code>.</p>
+<p>РЎРЅР°С‡Р°Р»Р° Pipeline Р±С‹Р» РїСЂРѕРІРµСЂРµРЅ РЅР° built-in node (СЃР±РѕСЂРєР° <code>#3</code>), Р° Р·Р°С‚РµРј Р±С‹Р»
+РЅР°СЃС‚СЂРѕРµРЅ РѕС‚РґРµР»СЊРЅС‹Р№ JNLP-Р°РіРµРЅС‚ <code>windows-java21-agent</code> СЃ РјРµС‚РєРѕР№
+<code>windows-java21-agent</code>. РњРµС‚РєР° СЃ built-in node Р±С‹Р»Р° СЃРЅСЏС‚Р°, РїРѕСЃР»Рµ С‡РµРіРѕ СЃР±РѕСЂРєР°
+<code>#4</code> РІС‹РїРѕР»РЅРёР»Р°СЃСЊ СѓР¶Рµ РЅР° РѕС‚РґРµР»СЊРЅРѕРј Р°РіРµРЅС‚Рµ.</p>
+<table>
+<thead>
+<tr>
+<th>РЎР±РѕСЂРєР°</th>
+<th>РЈР·РµР»</th>
+<th>РЎС‚Р°С‚СѓСЃ</th>
+<th>РўРµСЃС‚С‹</th>
+<th>Р”Р»РёС‚РµР»СЊРЅРѕСЃС‚СЊ</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>#3</code></td>
+<td>built-in node</td>
+<td><code>SUCCESS</code></td>
+<td>25 passed</td>
+<td>1 РјРёРЅ 23 СЃ</td>
+</tr>
+<tr>
+<td><code>#4</code></td>
+<td><code>windows-java21-agent</code></td>
+<td><code>SUCCESS</code></td>
+<td>25 passed, 0 failed</td>
+<td>1 РјРёРЅ 16 СЃ</td>
+</tr>
+</tbody></table>
+<p>Р РµР·СѓР»СЊС‚Р°С‚ С„РёРЅР°Р»СЊРЅРѕР№ СЃР±РѕСЂРєРё <code>#4</code> РЅР° Р°РіРµРЅС‚Рµ:</p>
+<pre><code class="language-text">Running on windows-java21-agent in ...\agent-work\workspace\Task-Manager-Priority-CI
+...
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+...
+[INFO] Tests are skipped.
+...
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0
+[INFO] BUILD SUCCESS
+...
+Recording test results
+Archiving artifacts
+Finished: SUCCESS
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>РџРѕРєР°Р·Р°С‚РµР»СЊ</th>
+<th>Р—РЅР°С‡РµРЅРёРµ</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>РќРѕРјРµСЂ СЃР±РѕСЂРєРё</td>
+<td><code>#4</code></td>
+</tr>
+<tr>
+<td>РЈР·РµР»</td>
+<td><code>windows-java21-agent</code></td>
+</tr>
+<tr>
+<td>РЎС‚Р°С‚СѓСЃ</td>
+<td><code>SUCCESS</code></td>
+</tr>
+<tr>
+<td>Р”Р»РёС‚РµР»СЊРЅРѕСЃС‚СЊ</td>
+<td>76,5 СЃ</td>
+</tr>
+<tr>
+<td>Р РµР·СѓР»СЊС‚Р°С‚С‹ С‚РµСЃС‚РѕРІ</td>
+<td>25 passed, 0 failed, 0 skipped</td>
+</tr>
+<tr>
+<td>РђСЂС‚РµС„Р°РєС‚С‹</td>
+<td>108 С„Р°Р№Р»РѕРІ: <code>failsafe-reports</code>, <code>site</code>, <code>surefire-reports</code>, <code>jacoco.exec</code>, JAR 21,63 MiB</td>
+</tr>
+</tbody></table>
+<p>РЎРєСЂРёРЅС€РѕС‚С‹ С„РёРЅР°Р»СЊРЅРѕР№ СЃР±РѕСЂРєРё РЅР° Р°РіРµРЅС‚Рµ:</p>
+<ul>
+<li><code>docs/evidence/17-jenkins-build-4-agent.png</code> вЂ” СЃС‚СЂР°РЅРёС†Р° СѓСЃРїРµС€РЅРѕР№ СЃР±РѕСЂРєРё;</li>
+<li><code>docs/evidence/18-jenkins-agent-online.png</code> вЂ” Р°РіРµРЅС‚ <code>windows-java21-agent</code> РІ СЃРѕСЃС‚РѕСЏРЅРёРё Online;</li>
+<li><code>docs/evidence/19-jenkins-build-4-tests.png</code> вЂ” 25 СѓСЃРїРµС€РЅС‹С… С‚РµСЃС‚РѕРІ.</li>
+</ul>
+<p><img src="docs/evidence/17-jenkins-build-4-agent.png" alt="РЎР±РѕСЂРєР° Jenkins #4 РЅР° Р°РіРµРЅС‚Рµ"></p>
+<p><img src="docs/evidence/18-jenkins-agent-online.png" alt="РђРіРµРЅС‚ windows-java21-agent Online"></p>
+<p><img src="docs/evidence/19-jenkins-build-4-tests.png" alt="Р РµР·СѓР»СЊС‚Р°С‚С‹ С‚РµСЃС‚РёСЂРѕРІР°РЅРёСЏ СЃР±РѕСЂРєРё #4"></p>
+<p>Р”РѕРїРѕР»РЅРёС‚РµР»СЊРЅРѕ СЃРѕС…СЂР°РЅРµРЅС‹ СЃРєСЂРёРЅС€РѕС‚С‹ РїРµСЂРІРѕР№ РїСЂРѕРІРµСЂРєРё РЅР° built-in node:
+<code>docs/evidence/11-jenkins-build-3.png</code>,
+<code>docs/evidence/12-jenkins-tests-25.png</code>,
+<code>docs/evidence/13-jenkins-artifacts.png</code>.</p>
+<p>РџРѕР»РЅС‹Рµ Р¶СѓСЂРЅР°Р»С‹ СЃР±РѕСЂРѕРє: <code>docs/evidence/14-jenkins-build-3-console.log</code> Рё
+<code>docs/evidence/20-jenkins-build-4-console.log</code>.</p>
+<h4>Р”РёР°РіРЅРѕСЃС‚РёРєР°, РІС‹РїРѕР»РЅРµРЅРЅР°СЏ РїСЂРё Р»РѕРєР°Р»СЊРЅРѕРј Р·Р°РїСѓСЃРєРµ</h4>
+<table>
+<thead>
+<tr>
+<th>РЎР±РѕСЂРєР°</th>
+<th>РћС€РёР±РєР°</th>
+<th>РџСЂРёС‡РёРЅР°</th>
+<th>Р РµС€РµРЅРёРµ</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>#1</code></td>
+<td><code>Checkout of Git remote ... aborted because it references a local directory</code></td>
+<td>Jenkins Git Plugin РїРѕ СѓРјРѕР»С‡Р°РЅРёСЋ Р·Р°РїСЂРµС‰Р°РµС‚ Р»РѕРєР°Р»СЊРЅС‹Рµ checkout</td>
+<td>Р—Р°РїСѓСЃРє СЃ <code>-Dhudson.plugins.git.GitSCM.ALLOW_LOCAL_CHECKOUT=true</code></td>
+</tr>
+<tr>
+<td><code>#2</code></td>
+<td><code>&quot;mvn&quot; РЅРµ СЏРІР»СЏРµС‚СЃСЏ РІРЅСѓС‚СЂРµРЅРЅРµР№ РёР»Рё РІРЅРµС€РЅРµР№ РєРѕРјР°РЅРґРѕР№</code></td>
+<td>Р’ PATH РїСЂРѕС†РµСЃСЃР° Jenkins РЅРµ Р±С‹Р»Рѕ Maven</td>
+<td>Р”РѕР±Р°РІР»РµРЅ <code>...\.tools\apache-maven-3.10.0\bin</code> РІ PATH, Jenkins РїРµСЂРµР·Р°РїСѓС‰РµРЅ</td>
+</tr>
+<tr>
+<td><code>#3</code></td>
+<td>вЂ”</td>
+<td>вЂ”</td>
+<td><code>SUCCESS</code> РЅР° built-in node, 25 С‚РµСЃС‚РѕРІ</td>
+</tr>
+<tr>
+<td><code>#4</code></td>
+<td>вЂ”</td>
+<td>вЂ”</td>
+<td><code>SUCCESS</code> РЅР° <code>windows-java21-agent</code>, 25 С‚РµСЃС‚РѕРІ</td>
+</tr>
+</tbody></table>
+<p>Р­С‚РѕС‚ РїСЂРёРјРµСЂ РїРѕРєР°Р·С‹РІР°РµС‚ СЂР°Р·Р»РёС‡РёРµ РјРµР¶РґСѓ РѕС€РёР±РєРѕР№ РєРѕРЅС„РёРіСѓСЂР°С†РёРё Jenkins Рё РѕС€РёР±РєРѕР№
+РїСЂРёР»РѕР¶РµРЅРёСЏ: РІ <code>#1</code> Рё <code>#2</code> Java-РєРѕРґ Рё С‚РµСЃС‚С‹ Р±С‹Р»Рё РєРѕСЂСЂРµРєС‚РЅС‹, РїСЂРѕР±Р»РµРјР° Р±С‹Р»Р° РІ
+РѕРєСЂСѓР¶РµРЅРёРё CI.</p>
 <hr>
 <h2>7. РћС‚СЂРёС†Р°С‚РµР»СЊРЅС‹Рµ СЃС†РµРЅР°СЂРёРё Рё РґРёР°РіРЅРѕСЃС‚РёРєР°</h2>
 <h3>7.1. РЎС†РµРЅР°СЂРёР№ в„– 1. РќРµСѓСЃРїРµС€РЅС‹Р№ РјРѕРґСѓР»СЊРЅС‹Р№ С‚РµСЃС‚</h3>
@@ -669,6 +808,12 @@ Test-Path .\target\site\failsafe-report.html
 <td>РЎРёРЅС‚Р°РєСЃРёСЃ РєРѕСЂСЂРµРєС‚РµРЅ</td>
 <td>Р’С‹РїРѕР»РЅРµРЅРѕ (<code>js-yaml</code>)</td>
 </tr>
+<tr>
+<td>10</td>
+<td>Р—Р°РїСѓСЃРє <code>Jenkinsfile</code> РІ Jenkins</td>
+<td>РЎР±РѕСЂРєР° SUCCESS, 25 С‚РµСЃС‚РѕРІ</td>
+<td>Р’С‹РїРѕР»РЅРµРЅРѕ, СЃР±РѕСЂРєР° <code>#4</code> РЅР° <code>windows-java21-agent</code></td>
+</tr>
 </tbody></table>
 <h3>8.2. РћС‚СЂРёС†Р°С‚РµР»СЊРЅС‹Рµ СЃС†РµРЅР°СЂРёРё</h3>
 <table>
@@ -704,9 +849,27 @@ Test-Path .\target\site\failsafe-report.html
 <td>РћС€РёР±РєР°/РїСЂРµРґСѓРїСЂРµР¶РґРµРЅРёРµ Р°СЂС…РёРІРёСЂРѕРІР°РЅРёСЏ</td>
 <td>РЎРІРµСЂРєР° СЃ <code>Get-ChildItem target/*.jar</code></td>
 </tr>
+<tr>
+<td>5</td>
+<td>Р›РѕРєР°Р»СЊРЅС‹Р№ Git checkout Р·Р°РїСЂРµС‰С‘РЅ</td>
+<td><code>Checkout ... aborted because it references a local directory</code></td>
+<td><code>-Dhudson.plugins.git.GitSCM.ALLOW_LOCAL_CHECKOUT=true</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td>Maven РѕС‚СЃСѓС‚СЃС‚РІСѓРµС‚ РІ PATH Jenkins</td>
+<td><code>&quot;mvn&quot; РЅРµ СЏРІР»СЏРµС‚СЃСЏ РІРЅСѓС‚СЂРµРЅРЅРµР№ РёР»Рё РІРЅРµС€РЅРµР№ РєРѕРјР°РЅРґРѕР№</code></td>
+<td>Р”РѕР±Р°РІР»РµРЅРёРµ Maven <code>bin</code> РІ PATH РїСЂРѕС†РµСЃСЃР° Jenkins</td>
+</tr>
 </tbody></table>
 <hr>
 <h2>9. Р—Р°РїСѓСЃРє РЅР° СѓС‡РµР±РЅРѕРј СЃС‚РµРЅРґРµ</h2>
+<blockquote>
+<p>Р›РѕРєР°Р»СЊРЅС‹Р№ Р·Р°РїСѓСЃРє Jenkins СѓР¶Рµ РІС‹РїРѕР»РЅРµРЅ: СЃР±РѕСЂРєР° <code>#4</code> РЅР° РѕС‚РґРµР»СЊРЅРѕРј Р°РіРµРЅС‚Рµ
+<code>windows-java21-agent</code> Р·Р°РІРµСЂС€РёР»Р°СЃСЊ <code>SUCCESS</code>, 25 С‚РµСЃС‚РѕРІ РїСЂРѕС€Р»Рё, РѕС‚С‡С‘С‚С‹ Рё JAR
+Р·Р°Р°СЂС…РёРІРёСЂРѕРІР°РЅС‹. РќРёР¶Рµ РїСЂРёРІРµРґРµРЅР° РїРѕСЃР»РµРґРѕРІР°С‚РµР»СЊРЅРѕСЃС‚СЊ РґР»СЏ РІРѕСЃРїСЂРѕРёР·РІРµРґРµРЅРёСЏ РЅР°
+СѓС‡РµР±РЅРѕРј СЃС‚РµРЅРґРµ.</p>
+</blockquote>
 <h3>9.1. Jenkins</h3>
 <ol>
 <li>РЈР±РµРґРёС‚СЊСЃСЏ, С‡С‚Рѕ Jenkins РґРѕСЃС‚СѓРїРµРЅ РїРѕ Р°РґСЂРµСЃСѓ <code>http://localhost:8888</code>.</li>
@@ -776,6 +939,11 @@ HTML-РѕС‚С‡С‘С‚, РѕС‚РґРµР»СЊРЅС‹Р№ Р°СЂ�
 РѕС‚С‡С‘С‚РѕРІ РїСЂРё РЅРµСѓСЃРїРµС€РЅРѕР№ СЃР±РѕСЂРєРµ.</li>
 <li>РџРѕРґС‚РІРµСЂР¶РґРµРЅР° СЂР°Р±РѕС‚РѕСЃРїРѕСЃРѕР±РЅРѕСЃС‚СЊ РїРѕР»РЅРѕРіРѕ С†РёРєР»Р°: 25 С‚РµСЃС‚РѕРІ, BUILD SUCCESS,
 JAR, РѕС‚С‡С‘С‚С‹ Surefire/Failsafe/JaCoCo, РїРѕРєСЂС‹С‚РёРµ СЃС‚СЂРѕРє 92,3 %.</li>
+<li>Р’С‹РїРѕР»РЅРµРЅ С„Р°РєС‚РёС‡РµСЃРєРёР№ Р·Р°РїСѓСЃРє <code>Jenkinsfile</code> РІ Р»РѕРєР°Р»СЊРЅРѕРј Jenkins 2.580.1:
+СЃР±РѕСЂРєР° <code>#4</code> РЅР° РѕС‚РґРµР»СЊРЅРѕРј Р°РіРµРЅС‚Рµ <code>windows-java21-agent</code> Р·Р°РІРµСЂС€РёР»Р°СЃСЊ
+<code>SUCCESS</code>, 25 С‚РµСЃС‚РѕРІ РїСЂРѕС€Р»Рё, 108 С„Р°Р№Р»РѕРІ РѕС‚С‡С‘С‚РѕРІ Рё JAR Р·Р°Р°СЂС…РёРІРёСЂРѕРІР°РЅС‹.
+РџСЂРё СЌС‚РѕРј Р±С‹Р»Рё РґРёР°РіРЅРѕСЃС‚РёСЂРѕРІР°РЅС‹ Рё СѓСЃС‚СЂР°РЅРµРЅС‹ РґРІРµ РѕС€РёР±РєРё РѕРєСЂСѓР¶РµРЅРёСЏ CI: Р·Р°РїСЂРµС‚
+Р»РѕРєР°Р»СЊРЅРѕРіРѕ Git checkout Рё РѕС‚СЃСѓС‚СЃС‚РІРёРµ Maven РІ PATH.</li>
 <li>РџСЂРѕРІРµСЂРµРЅС‹ РїРѕР»РѕР¶РёС‚РµР»СЊРЅС‹Рµ Рё РѕС‚СЂРёС†Р°С‚РµР»СЊРЅС‹Рµ СЃС†РµРЅР°СЂРёРё; РґР»СЏ РєР°Р¶РґРѕРіРѕ РѕРїСЂРµРґРµР»РµРЅС‹
 РїСЂРёР·РЅР°Рє РѕС€РёР±РєРё, РёСЃС‚РѕС‡РЅРёРє РґРёР°РіРЅРѕСЃС‚РёРєРё Рё СЃРїРѕСЃРѕР± СѓСЃС‚СЂР°РЅРµРЅРёСЏ.</li>
 <li>РџРѕРєР°Р·Р°РЅРѕ, С‡С‚Рѕ СЂР°Р·РґРµР»РµРЅРёРµ С‚РµСЃС‚РѕРІС‹С… СЌС‚Р°РїРѕРІ РЅРµ С‚РѕР»СЊРєРѕ РІС‹РїРѕР»РЅСЏРµС‚ С‚СЂРµР±РѕРІР°РЅРёРµ
