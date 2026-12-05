@@ -194,6 +194,10 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\scripts\verify-variant3.ps
 
 ## Результаты и доказательства
 
+В `Jenkinsfile` настроен триггер `pollSCM('H/2 * * * *')`: после коммита в
+ветку `main` Jenkins автоматически опрашивает репозиторий и запускает
+Pipeline без ручного нажатия `Build Now`.
+
 После успешной сборки формируются:
 
 ```text
