@@ -223,3 +223,7 @@ target/
 
 Подробный протокол положительных и отрицательных сценариев приведён
 в `REPORT.md`.
+
+## Проверка pull_request в GitHub Actions
+
+Workflow Java Application CI запускается также при создании Pull Request в ветку main.
